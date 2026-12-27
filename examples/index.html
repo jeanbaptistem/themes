@@ -14,9 +14,9 @@ h1{font-size:4.6rem;font-weight:600;line-height:1;letter-spacing:-.05em}
 h1+p{font-size:1.25rem;line-height:1.45;max-width:36ch;margin:1.1rem 0 3rem;color:light-dark(#565656,#a6a6a6)}
 a{color:inherit;text-decoration:none}
 .card{position:relative;display:grid;overflow:hidden;border-radius:.6rem;touch-action:pan-y}
-.card a{position:absolute;inset:0 50% 0 0}.card a+a{inset:0 0 0 50%}.card a:focus-visible{outline:3px solid #1b1b1b;outline-offset:-9px;box-shadow:inset 0 0 0 6px #fff;border-radius:.6rem}
+.card a{position:absolute;inset:0 50% 0 0}.card a+a{inset:0 0 0 50%}.card a.held{inset:0;z-index:1}.card a:focus-visible{outline:3px solid #1b1b1b;outline-offset:-9px;box-shadow:inset 0 0 0 6px #fff;border-radius:.6rem}
 .side{grid-area:1/1;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1.6rem 2rem;align-items:end;padding:2.6rem 2.2rem 2.2rem;background:var(--s-base);color:var(--t-body)}
-.side{mask:var(--mask) var(--x,50%) var(--y,0px)/300% 100% repeat-y}.side[data-theme=dark]{--mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M151%200C159%2014%20159%2032%20151%2050S143%2086%20151%20100H0V0Z%22%2F%3E%3C%2Fsvg%3E")}.side[data-theme=light]{--mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M150%200C158%2014%20158%2032%20150%2050S142%2086%20150%20100H300V0Z%22%2F%3E%3C%2Fsvg%3E")}
+.side[data-theme=light]{clip-path:inset(0 0 0 50%)}
 h2{grid-column:1/-1;font:700 7.5rem/.9 Display,sans-serif;letter-spacing:-.035em;text-align:center;color:var(--t-strong)}
 .code{font:.8rem/1.65 Mono,ui-monospace,monospace;white-space:pre}
 .chips{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:1.1rem 0 .7rem}.chips i{height:1.7rem;border-radius:.35rem}
@@ -31,30 +31,165 @@ h2{grid-column:1/-1;font:700 7.5rem/.9 Display,sans-serif;letter-spacing:-.035em
 <a class="github" href="https://github.com/jeanbaptistem/themes" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
 <main><h1>Themes</h1><p>Color themes built from photos, for VS Code, Claude Code, pi, Obsidian, Ghostty and more.</p>
 <div class="card"><div class="side" data-theme="dark" aria-hidden="true"><h2>Toulouse</h2><div><div class="code"><div class="ln"><span class="faint">// Foraine bricks, in cm.</span></div><div class="ln"><span class="syn-keyword">const</span> <span class="syn-constant">LENGTH</span> = <span class="syn-constant">42</span>;</div><div class="ln"> </div><div class="ln"><span class="syn-keyword">function</span> <span class="syn-function">lay</span>(arch: <span class="syn-type">Arch</span>) {</div><div class="ln">  <span class="syn-function">log</span>(<span class="syn-string">"rive gauche"</span>);</div><div class="ln">  <span class="syn-keyword">return</span> arch.span / <span class="syn-constant">LENGTH</span>;</div><div class="ln">}</div></div><div class="chips"><i class="on-red"></i><i class="on-green"></i><i class="on-yellow"></i><i class="on-blue"></i><i class="on-magenta"></i><i class="on-cyan"></i></div><p class="name">Dark</p></div><div class="hero" role="img" aria-label="Brick quays and the Garonne, seen from under the Pont Neuf at low sun"></div><div><div class="code"><div class="ln"><span class="faint">// Foraine bricks, in cm.</span></div><div class="ln"><span class="syn-keyword">const</span> <span class="syn-constant">LENGTH</span> = <span class="syn-constant">42</span>;</div><div class="ln"> </div><div class="ln"><span class="syn-keyword">function</span> <span class="syn-function">lay</span>(arch: <span class="syn-type">Arch</span>) {</div><div class="ln">  <span class="syn-function">log</span>(<span class="syn-string">"rive gauche"</span>);</div><div class="ln">  <span class="syn-keyword">return</span> arch.span / <span class="syn-constant">LENGTH</span>;</div><div class="ln">}</div></div><div class="chips"><i class="on-red"></i><i class="on-green"></i><i class="on-yellow"></i><i class="on-blue"></i><i class="on-magenta"></i><i class="on-cyan"></i></div><p class="name">Dark</p></div></div><div class="side" data-theme="light" aria-hidden="true"><h2>Toulouse</h2><div><div class="code"><div class="ln"><span class="faint">// Foraine bricks, in cm.</span></div><div class="ln"><span class="syn-keyword">const</span> <span class="syn-constant">LENGTH</span> = <span class="syn-constant">42</span>;</div><div class="ln"> </div><div class="ln"><span class="syn-keyword">function</span> <span class="syn-function">lay</span>(arch: <span class="syn-type">Arch</span>) {</div><div class="ln">  <span class="syn-function">log</span>(<span class="syn-string">"rive gauche"</span>);</div><div class="ln">  <span class="syn-keyword">return</span> arch.span / <span class="syn-constant">LENGTH</span>;</div><div class="ln">}</div></div><div class="chips"><i class="on-red"></i><i class="on-green"></i><i class="on-yellow"></i><i class="on-blue"></i><i class="on-magenta"></i><i class="on-cyan"></i></div><p class="name">Light</p></div><div class="hero" role="img" aria-label="Brick quays and the Garonne, seen from under the Pont Neuf at low sun"></div><div><div class="code"><div class="ln"><span class="faint">// Foraine bricks, in cm.</span></div><div class="ln"><span class="syn-keyword">const</span> <span class="syn-constant">LENGTH</span> = <span class="syn-constant">42</span>;</div><div class="ln"> </div><div class="ln"><span class="syn-keyword">function</span> <span class="syn-function">lay</span>(arch: <span class="syn-type">Arch</span>) {</div><div class="ln">  <span class="syn-function">log</span>(<span class="syn-string">"rive gauche"</span>);</div><div class="ln">  <span class="syn-keyword">return</span> arch.span / <span class="syn-constant">LENGTH</span>;</div><div class="ln">}</div></div><div class="chips"><i class="on-red"></i><i class="on-green"></i><i class="on-yellow"></i><i class="on-blue"></i><i class="on-magenta"></i><i class="on-cyan"></i></div><p class="name">Light</p></div></div><a href="toulouse/#dark" aria-label="Toulouse, dark" draggable="false"></a><a href="toulouse/#light" aria-label="Toulouse, light" draggable="false"></a></div></main>
-<script>
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
+<script type="module">// The border between the two sides of a card is the edge of a body of water. The pointer holds the color it is on: pushed
+// into the other side, that color swells and stretches, and past a limit it lets go and flows back.
+const CELL = 12; // px between two samples of the shape
+const PAD = 2; // samples outside the card, where every outline closes
+
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+/** Joins two shapes given as signed distances, with a neck of water between them when they are closer than `reach`. */
+function join(a, b, reach) {
+  const near = Math.max(reach - Math.abs(a - b), 0) / reach;
+  return Math.min(a, b) - (near * near * reach) / 4;
+}
+
+/** The outline of where `inside` is positive, as an SVG path. Marching squares, with the corners rounded. */
+function outline(cols, rows, inside) {
+  const values = new Float64Array(cols * rows);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    values[j * cols + i] = i && j && i < cols - 1 && j < rows - 1 ? inside(i, j) : -CELL;
+  }
+  const point = ([a, b]) => {
+    const t = values[a] / (values[a] - values[b]);
+    const at = (n) => [n % cols, Math.floor(n / cols)];
+    return at(a).map((v, axis) => (v + (at(b)[axis] - v) * t - PAD) * CELL);
+  };
+  const next = new Map();
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    const n = j * cols + i;
+    const corners = [n, n + 1, n + cols + 1, n + cols];
+    const crossed = corners.map((a, k) => [a, corners[(k + 1) % 4]]).filter(([a, b]) => values[a] > 0 !== values[b] > 0);
+    // Clockwise, the outline goes from an edge that leaves the shape to the one that enters it again.
+    crossed.forEach(([a, b], k) => { if (values[a] > 0) next.set(`${Math.min(a, b)} ${Math.max(a, b)}`, crossed[(k + 1) % crossed.length]); });
+  }
+  let path = "";
+  while (next.size) {
+    const points = [];
+    for (let key = next.keys().next().value; next.has(key);) {
+      const edge = next.get(key);
+      next.delete(key);
+      points.push(point(edge));
+      key = `${Math.min(...edge)} ${Math.max(...edge)}`;
+    }
+    const middle = (k) => { const [a, b] = [points[k], points[(k + 1) % points.length]]; return `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`; };
+    path += `M${middle(points.length - 1)}${points.map((p, k) => `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${middle(k)}`).join("")}Z`;
+  }
+  return `path(evenodd, "${path}")`;
+}
+
 for (const card of document.querySelectorAll(".card")) {
-  let at = 0.5, target = 0.5, last = 0;
-  function step(now) {
-    at += (target - at) * (calm.matches ? 1 : 1 - Math.exp((last - now) / 110));
-    last = now;
-    if (Math.abs(target - at) < 0.0005) at = target;
-    card.style.setProperty("--x", (1.5 - at) * 50 + "%");
-    card.style.setProperty("--y", (at - 0.5) * 900 + "px");
-    if (at === target) last = 0; else requestAnimationFrame(step);
+  const [dark, light] = card.querySelectorAll(".side");
+  const links = card.querySelectorAll("a");
+  const pointer = { x: 0, y: 0 };
+  /** Which way the held color pushes: dark is on the left and pushes right (1), light pushes left (-1). 0 when nothing is held. */
+  let way = 0;
+  const drop = { x: 0, y: 0, vx: 0, vy: 0, r: 0 };
+  /** The last drop that was let go, on its way back to its side. */
+  let loose = { x: 0, y: 0, r: 0, way: 1 };
+  let width, cols, rows, size, limit, rest, push, speed, running = 0;
+
+  const rowOf = (y) => clamp(Math.round(y / CELL) + PAD, 0, rows - 1);
+  const borderAt = (y) => rest[rowOf(y)] + push[rowOf(y)];
+
+  function measure() {
+    const height = card.clientHeight;
+    width = card.clientWidth;
+    cols = Math.ceil(width / CELL) + 2 * PAD + 1;
+    rows = Math.ceil(height / CELL) + 2 * PAD + 1;
+    size = clamp(width * 0.05, 28, 58);
+    limit = width * 0.17;
+    rest = Float64Array.from({ length: rows }, (_, j) => width * (0.5 + 0.04 * Math.sin((2 * Math.PI * (j - PAD) * CELL) / height + 0.5)));
+    push = new Float64Array(rows);
+    speed = new Float64Array(rows);
+    draw();
   }
-  function go(to) {
-    target = to;
-    if (!last) requestAnimationFrame(step), last = performance.now();
+
+  function draw() {
+    const shape = (i, j) => {
+      const x = (i - PAD) * CELL, y = (j - PAD) * CELL;
+      const add = (body, ball, side) => (ball.r < 1 ? body : side * join(side * body, Math.hypot(x - ball.x, y - ball.y) - ball.r, size * 1.6));
+      return add(add(x - rest[j] - push[j], loose, loose.way), drop, way);
+    };
+    light.style.clipPath = outline(cols, rows, shape);
+    // Goes 8px under the light side, to leave no seam. All the way, it would show through the round corners.
+    dark.style.clipPath = outline(cols, rows, (i, j) => 8 - shape(i, j));
   }
-  // At most 13% from the middle, where the waves would start to cut through the code on the sides.
-  const reach = (x) => go(0.5 + 0.13 * Math.tanh(5 * (0.5 - x)));
-  card.addEventListener("pointermove", ({ clientX }) => {
-    const { left, width } = card.getBoundingClientRect();
-    reach((clientX - left) / width);
+
+  function move(dt) {
+    if (way) {
+      drop.vx += (260 * (pointer.x - drop.x) - 24 * drop.vx) * dt;
+      drop.vy += (260 * (pointer.y - drop.y) - 24 * drop.vy) * dt;
+      drop.x += drop.vx * dt;
+      drop.y += drop.vy * dt;
+      drop.r += (size - drop.r) * (1 - Math.exp(-9 * dt));
+    }
+    loose.x += (borderAt(loose.y) - loose.way * loose.r - loose.x) * (1 - Math.exp(-11 * dt));
+    loose.r *= Math.exp(-5 * dt);
+    const pushed = way * clamp(way * (drop.x - rest[rowOf(drop.y)]), 0, limit) * 0.8;
+    const pull = push.map((value, j) => (push[j - 1] ?? value) + (push[j + 1] ?? value) - 2 * value);
+    for (let j = 0; j < rows; j++) {
+      const away = ((j - PAD) * CELL - drop.y) / (size * 2.1);
+      speed[j] += (110 * (pushed * Math.exp(-away * away) - push[j]) + 2200 * pull[j] - 6 * speed[j]) * dt;
+      push[j] += speed[j] * dt;
+    }
+  }
+
+  function frame(now) {
+    // Short steps keep the water stable when the browser draws slowly.
+    const steps = Math.ceil(clamp(now - running, 1, 50) / 8);
+    for (let k = 0; k < steps; k++) move(clamp(now - running, 1, 50) / 1000 / steps);
+    running = now;
+    const calm = Math.hypot(drop.vx, drop.vy) < 2 && speed.every((v) => Math.abs(v) < 1.5) && loose.r < 1 && (!way || size - drop.r < 0.5);
+    if (calm) {
+      running = 0;
+      if (!way) push.fill(0), speed.fill(0), loose.r = 0;
+    } else requestAnimationFrame(frame);
+    draw();
+  }
+
+  function hold(side, x = 0, y = 0) {
+    if (way) loose = { x: drop.x, y: drop.y, r: drop.r, way };
+    way = side;
+    Object.assign(drop, { x, y, vx: 0, vy: 0, r: 0 });
+    // The link of the held color covers the card, so a click opens what is under the pointer.
+    links[0].classList.toggle("held", side === 1);
+    links[1].classList.toggle("held", side === -1);
+  }
+
+  function touch(x, y) {
+    if (!way) hold(x < borderAt(y) ? 1 : -1, x, y);
+    else if (way * (x - rest[rowOf(y)]) > limit) hold(-way, x, y);
+    Object.assign(pointer, { x, y });
+    start();
+  }
+
+  function start() {
+    if (running) return;
+    running = performance.now();
+    requestAnimationFrame(frame);
+  }
+  function release() {
+    if (!way) return;
+    hold(0);
+    start();
+  }
+
+  new ResizeObserver(measure).observe(card);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) continue;
+  card.addEventListener("pointermove", ({ clientX, clientY }) => {
+    const { left, top } = card.getBoundingClientRect();
+    touch(clientX - left, clientY - top);
   });
-  card.addEventListener("focusin", ({ target }) => { if (target.matches(":focus-visible")) reach(target.nextElementSibling?.matches("a") ? 0.1 : 0.9); });
-  for (const end of ["pointerleave", "pointercancel", "focusout"]) card.addEventListener(end, () => reach(0.5));
+  card.addEventListener("focusin", ({ target }) => {
+    if (!target.matches(":focus-visible")) return;
+    const side = target === links[0] ? 1 : -1;
+    hold(side, width / 2, card.clientHeight / 2);
+    Object.assign(pointer, { x: width / 2 + side * limit * 0.6, y: card.clientHeight / 2 });
+    start();
+  });
+  for (const end of ["pointerleave", "pointercancel", "focusout"]) card.addEventListener(end, release);
   // Coming back with the back button restores the page as it was left.
-  addEventListener("pageshow", () => reach(0.5));
-}</script></html>
+  addEventListener("pageshow", release);
+}
+</script></html>
