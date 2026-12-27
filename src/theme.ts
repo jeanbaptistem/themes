@@ -33,8 +33,7 @@ export const tokensSchema = z.strictObject({
   $schema: z.string().optional(),
   /** The tagline. */
   $description: z.string(),
-  /** Its description opens the design guide. */
-  color: z.object({ $type: z.literal("color"), $description: z.string() }).catchall(color),
+  color: z.object({ $type: z.literal("color"), $description: description }).catchall(color),
   surface: z.strictObject({ $description: description, base: toColor, edge: toColor, overlay: toColor.optional() }),
   text: z.strictObject({ $description: description, strong: toColor, soft: toColor }),
   ansi: z.strictObject({
@@ -50,8 +49,6 @@ export const tokensSchema = z.strictObject({
 export type Tokens = z.infer<typeof tokensSchema>;
 
 export type Appearance = "dark" | "light";
-interface Swatch { readonly name: string; readonly hex: Hex }
-
 export interface Theme {
   /** "toulouse" for the dark variant, "toulouse-light" for the light one. */
   readonly id: string;
@@ -60,12 +57,9 @@ export interface Theme {
   readonly name: string;
   readonly appearance: Appearance;
   readonly tagline: string;
-  readonly about: string;
   readonly accent: Hue;
   readonly second: Hue;
   readonly syntax: Readonly<Record<"keyword" | "function" | "type" | "string" | "constant", Hue>>;
-  /** `top` is the nearest surface of a light theme. */
-  readonly swatches: Readonly<Record<"strong" | "soft" | "edge" | "base", Swatch>> & { readonly top?: Swatch };
   readonly hues: Readonly<Record<Hue, { readonly name: string; readonly note: string | undefined }>>;
   readonly load: readonly [low: Hex, mid: Hex, high: Hex];
   readonly surface: {
@@ -112,45 +106,45 @@ const label = (slug: string): string => slug[0]!.toUpperCase() + slug.slice(1).r
 const hexOf = ({ $value: { components: [l, c, h] } }: z.infer<typeof color>): Hex => fromLch({ l, c, h });
 
 export function derive(family: string, appearance: Appearance, tokens: Tokens): Theme {
-  const named = (name: string): Swatch & { readonly note: string | undefined } => {
+  const named = (name: string): { readonly name: string; readonly note: string | undefined; readonly hex: Hex } => {
     const token = tokens.color[name];
     if (!token) throw new Error(`no color is named "${name}"`);
     return { name: label(name), hex: hexOf(token), note: token.$description };
   };
   const { accent, second } = tokens.role;
-  const [strong, soft] = [named(tokens.text.strong), named(tokens.text.soft)];
-  const [edge, base] = [named(tokens.surface.edge), named(tokens.surface.base)];
-  const top = tokens.surface.overlay ? named(tokens.surface.overlay) : undefined;
+  const hex = (name: string): Hex => named(name).hex;
+  const [strong, soft] = [hex(tokens.text.strong), hex(tokens.text.soft)];
+  const [edge, base] = [hex(tokens.surface.edge), hex(tokens.surface.base)];
+  /** The nearest surface. */
+  const top = tokens.surface.overlay ? hex(tokens.surface.overlay) : "#ffffff";
   const recipe = recipes[appearance];
-  const slot = (s: Exclude<keyof Tokens["ansi"], "$description">): Hex => named(tokens.ansi[s]).hex;
-  const step = (name: Derived, hue: Hue = accent, ground: Hex = base.hex): Hex => {
+  const slot = (s: Exclude<keyof Tokens["ansi"], "$description">): Hex => hex(tokens.ansi[s]);
+  const step = (name: Derived, hue: Hue = accent, ground: Hex = base): Hex => {
     const [toward, percent] = recipe[name];
-    const target = { edge: edge.hex, soft: soft.hex, strong: strong.hex, black: "#000000", top: top?.hex ?? "#ffffff", accent: slot(hue), hue: slot(hue) } as const;
+    const target = { edge, soft, strong, black: "#000000", top, accent: slot(hue), hue: slot(hue) } as const;
     return mix(ground, target[toward], percent / 100);
   };
   const surface = {
-    sunken: step("sunken"), base: base.hex, raised: step("raised"), overlay: step("overlay"),
-    line: step("line"), selection: step("selection"), edge: edge.hex,
+    sunken: step("sunken"), base, raised: step("raised"), overlay: step("overlay"),
+    line: step("line"), selection: step("selection"), edge,
   };
   const load: Theme["load"] = [hexOf(tokens.load.low), hexOf(tokens.load.mid), hexOf(tokens.load.high)];
   // On light, a tint over the page would be darker than the page and cost contrast, so it starts from the top surface.
-  const tintGround = appearance === "light" ? surface.overlay : base.hex;
+  const tintGround = appearance === "light" ? surface.overlay : base;
   const tint = Object.fromEntries(hues.map((h) => [h, step("tint", h, tintGround)])) as Record<Hue, Hex>;
   // The "yellow" of a light theme is dark enough to be brown, and its tint looks like the red one. Gold does not.
   if (appearance === "light") tint.yellow = mix(tintGround, load[1], 0.3);
   const match = appearance === "light" ? mix(tintGround, load[1], 0.6) : tint.yellow;
-  const text = { strong: strong.hex, body: step("body"), muted: step("muted"), faint: step("faint"), soft: soft.hex };
+  const text = { strong, body: step("body"), muted: step("muted"), faint: step("faint"), soft };
   return {
     id: appearance === "dark" ? family : `${family}-light`,
     family,
     name: appearance === "dark" ? label(family) : `${label(family)} Light`,
     appearance,
     tagline: tokens.$description,
-    about: tokens.color.$description,
     accent,
     second,
     syntax: tokens.syntax,
-    swatches: { strong, soft, edge, base, ...(top && { top }) },
     hues: Object.fromEntries(hues.map((h) => [h, named(tokens.ansi[h])])) as unknown as Theme["hues"],
     surface: { ...surface, match },
     text,

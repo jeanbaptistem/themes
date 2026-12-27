@@ -13,7 +13,7 @@ VS Code, Claude Code, pi, Obsidian, Ghostty, Rex and btop.
 | **VS Code** | [`themes.vsix`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes.vsix) | Extensions view, `...` menu, "Install from VSIX", then pick a color theme. |
 | **Claude Code** | [`themes-claude-code.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-claude-code.zip) | Unzip, then run `claude plugin marketplace add ./themes-claude-code` and `claude plugin install themes@themes`. Pick the theme with `/theme`. |
 | **pi** | [`themes-pi.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-pi.zip) | Unzip, then run `pi install ./themes-pi`. Pick the theme with `/settings`. |
-| **Obsidian** with [Minimal](https://github.com/kepano/obsidian-minimal) | [`themes.css`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes.css) | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. It follows Obsidian's dark and light mode. [`minimal-layout.css`](https://github.com/jeanbaptistem/themes/releases/latest/download/minimal-layout.css) is optional and brings back Obsidian's default heading sizes and table borders. |
+| **Obsidian** with [Minimal](https://github.com/kepano/obsidian-minimal) | [`themes.css`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes.css) | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. It follows Obsidian's dark and light mode. |
 | **Ghostty** | [`themes-ghostty.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-ghostty.zip) | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
 | **Rex** on macOS | [`themes-ghostty.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-ghostty.zip) | Unzip, then import a file in the app. |
 | **Rex** on Windows | [`toulouse.ini`](https://github.com/jeanbaptistem/themes/releases/latest/download/toulouse.ini)<br>[`toulouse_light.ini`](https://github.com/jeanbaptistem/themes/releases/latest/download/toulouse_light.ini) | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
@@ -62,7 +62,7 @@ The website has the result in the same format, for any tool that reads design to
 1. Copy a folder in `themes/` and edit the files. `uv run tools/measure.py photo.jpg` lists the hues of a photo.
 2. Run `npm run check`. It fails when a color is too faint to read, or when two colors that sit next to each other look too
    similar.
-3. Run `npm run build`. `dist/site/<theme>/` then has a preview, the computed tokens and a design guide.
+3. Run `npm run build`. `dist/site/<theme>/` then has the computed tokens and a preview.
 
 A new app is one module in `src/apps/`, listed in `src/apps/index.ts`. The website is built by `src/site/`, with its photos and
 fonts in `site/assets/`, and published on every push to `main`.

@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { mix, type Hex } from "../color.ts";
 import { chrome, type Theme } from "../theme.ts";
 import { cap, type App } from "./app.ts";
@@ -131,8 +129,5 @@ ${editor.map(([color, classes]) => `:is(.theme-dark, .theme-light) .cm-s-obsidia
 export const app: App = {
   name: "Obsidian",
   release: "files",
-  files: (themes) => [
-    { path: "themes.css", content: obsidianSnippet(themes) },
-    { path: "minimal-layout.css", content: readFileSync(join(import.meta.dirname, "obsidian-layout.css"), "utf8") },
-  ],
+  files: (themes) => [{ path: "themes.css", content: obsidianSnippet(themes) }],
 };
