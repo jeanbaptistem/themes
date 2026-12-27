@@ -64,8 +64,8 @@ for (const card of document.querySelectorAll(".card")) {
     width = card.clientWidth;
     cols = Math.ceil(width / CELL) + 2 * PAD + 1;
     rows = Math.ceil(height / CELL) + 2 * PAD + 1;
-    size = clamp(width * 0.05, 28, 58);
-    limit = width * 0.17;
+    size = clamp(width * 0.085, 40, 100);
+    limit = width * 0.27;
     rest = Float64Array.from({ length: rows }, (_, j) => width * (0.5 + 0.04 * Math.sin((2 * Math.PI * (j - PAD) * CELL) / height + 0.5)));
     push = new Float64Array(rows);
     speed = new Float64Array(rows);
@@ -96,8 +96,9 @@ for (const card of document.querySelectorAll(".card")) {
     const pushed = way * clamp(way * (drop.x - rest[rowOf(drop.y)]), 0, limit) * 0.8;
     const pull = push.map((value, j) => (push[j - 1] ?? value) + (push[j + 1] ?? value) - 2 * value);
     for (let j = 0; j < rows; j++) {
-      const away = ((j - PAD) * CELL - drop.y) / (size * 2.1);
-      speed[j] += (110 * (pushed * Math.exp(-away * away) - push[j]) + 2200 * pull[j] - 6 * speed[j]) * dt;
+      const away = ((j - PAD) * CELL - drop.y) / (size * 2.4);
+      // The whole border follows the pointer more than half of the way, and the part near it goes all the way.
+      speed[j] += (110 * (pushed * (0.55 + 0.45 * Math.exp(-away * away)) - push[j]) + 2200 * pull[j] - 6 * speed[j]) * dt;
       push[j] += speed[j] * dt;
     }
   }
