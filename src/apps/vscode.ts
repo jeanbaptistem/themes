@@ -202,7 +202,7 @@ const label = (t: Theme, themes: readonly Theme[]): string =>
   t.appearance === "dark" && themes.some((o) => o !== t && o.name.startsWith(t.name)) ? `${t.name} Dark` : t.name;
 
 export const vscodeManifest = (themes: readonly Theme[], version: string): string => json({
-  name: "scene-themes", displayName: "Scene Themes", description: "Color themes built from photos: Nordic Winter and Toulouse.",
+  name: "themes", displayName: "Themes", description: "Color themes built from photos: Nordic Winter and Toulouse.",
   version, publisher: "jeanbaptistem", license: "MIT", repository: { type: "git", url: "https://github.com/jeanbaptistem/themes" },
   engines: { vscode: "^1.90.0" }, categories: ["Themes"],
   contributes: {
@@ -216,7 +216,7 @@ export const app: App = {
   files: (themes, version) => [
     { path: "package.json", content: vscodeManifest(themes, version) },
     license(),
-    { path: "README.md", content: `# Scene Themes\n\n${themes.map((t) => `- **${label(t, themes)}**: ${t.tagline}`).join("\n")}\n` },
+    { path: "README.md", content: `# Themes\n\n${themes.map((t) => `- **${label(t, themes)}**: ${t.tagline}`).join("\n")}\n` },
     ...themes.map((t) => ({ path: `themes/${t.id}.json`, content: vscodeTheme(t) })),
   ],
 };

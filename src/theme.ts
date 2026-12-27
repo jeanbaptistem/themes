@@ -87,12 +87,12 @@ export const recipes: Readonly<Record<Config["appearance"], Recipe>> = {
   },
 };
 
-export function derive(family: string, scene: Config): Theme {
-  const { strong, soft, edge, base, top = { hex: "#ffffff" } } = scene.swatches;
-  const recipe = recipes[scene.appearance];
-  const normal = (h: Hue): Hex => fromLch(scene.hues[h].normal);
-  const bright = (h: Hue): Hex => fromLch(scene.hues[h].bright);
-  const step = (name: Derived, hue: Hue = scene.accent, ground: Hex = base.hex): Hex => {
+export function derive(family: string, config: Config): Theme {
+  const { strong, soft, edge, base, top = { hex: "#ffffff" } } = config.swatches;
+  const recipe = recipes[config.appearance];
+  const normal = (h: Hue): Hex => fromLch(config.hues[h].normal);
+  const bright = (h: Hue): Hex => fromLch(config.hues[h].bright);
+  const step = (name: Derived, hue: Hue = config.accent, ground: Hex = base.hex): Hex => {
     const [toward, percent] = recipe[name];
     const target = { edge: edge.hex, soft: soft.hex, strong: strong.hex, black: "#000000", top: top.hex, accent: normal(hue), hue: normal(hue) } as const;
     return mix(ground, target[toward], percent / 100);
@@ -101,20 +101,20 @@ export function derive(family: string, scene: Config): Theme {
     sunken: step("sunken"), base: base.hex, raised: step("raised"), overlay: step("overlay"),
     line: step("line"), selection: step("selection"), edge: edge.hex,
   };
-  const load: Theme["load"] = scene.load
-    ? [fromLch(scene.load[0]), fromLch(scene.load[1]), fromLch(scene.load[2])]
+  const load: Theme["load"] = config.load
+    ? [fromLch(config.load[0]), fromLch(config.load[1]), fromLch(config.load[2])]
     : [normal("green"), normal("yellow"), normal("red")];
   // On light, a tint over the page would be darker than the page and cost contrast, so it starts from the top surface.
-  const tintGround = scene.appearance === "light" ? surface.overlay : base.hex;
+  const tintGround = config.appearance === "light" ? surface.overlay : base.hex;
   const tint = Object.fromEntries(hues.map((h) => [h, step("tint", h, tintGround)])) as Record<Hue, Hex>;
   // The "yellow" of a light theme is dark enough to be brown, and its tint looks like the red one. Gold does not.
-  if (scene.appearance === "light") tint.yellow = mix(tintGround, load[1], 0.3);
-  const match = scene.appearance === "light" ? mix(tintGround, load[1], 0.6) : tint.yellow;
+  if (config.appearance === "light") tint.yellow = mix(tintGround, load[1], 0.3);
+  const match = config.appearance === "light" ? mix(tintGround, load[1], 0.6) : tint.yellow;
   const text = { strong: strong.hex, body: step("body"), muted: step("muted"), faint: step("faint"), soft: soft.hex };
   return {
-    ...scene,
+    ...config,
     family,
-    id: scene.appearance === "dark" ? family : `${family}-light`,
+    id: config.appearance === "dark" ? family : `${family}-light`,
     surface: { ...surface, match },
     text,
     load,

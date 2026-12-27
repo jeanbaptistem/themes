@@ -44,7 +44,7 @@ export const app: App = {
   name: "pi",
   release: "zip",
   files: (themes, version) => [
-    { path: "package.json", content: json({ name: "scene-themes", version, license: "MIT", keywords: ["pi-package"], pi: { themes: ["./themes/*.json"] } }) },
+    { path: "package.json", content: json({ name: "themes", version, license: "MIT", keywords: ["pi-package"], pi: { themes: ["./themes/*.json"] } }) },
     license(),
     ...themes.map((t) => ({ path: `themes/${t.id}.json`, content: pi(t) })),
   ],

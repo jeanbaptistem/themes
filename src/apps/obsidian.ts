@@ -85,15 +85,15 @@ const editor: readonly (readonly [color: string, classes: string])[] = [
   ["var(--h5-color)", "header-5"], ["var(--h6-color)", "header-6"], ["var(--st-link)", "hmd-internal-link"],
 ];
 
-const className = (t: Theme): string => `scene-${t.appearance}-${t.family}`;
+const className = (t: Theme): string => `themes-${t.appearance}-${t.family}`;
 
 /** A block the Style Settings plugin reads: one dropdown per mode, which puts the class of the choice on the body. */
 function settings(themes: readonly Theme[], fallback: Readonly<Record<Theme["appearance"], Theme>>): string {
   const choice = (appearance: Theme["appearance"]): string => {
     const options = themes.filter((t) => t.appearance === appearance).map((t) => `        - label: ${t.name}\n          value: ${className(t)}`);
-    return `    - id: scene-${appearance}\n      title: ${cap(appearance)} theme\n      type: class-select\n      allowEmpty: false\n      default: ${className(fallback[appearance])}\n      options:\n${options.join("\n")}`;
+    return `    - id: themes-${appearance}\n      title: ${cap(appearance)} theme\n      type: class-select\n      allowEmpty: false\n      default: ${className(fallback[appearance])}\n      options:\n${options.join("\n")}`;
   };
-  return `/* @settings\nname: Scene Themes\nid: scene-themes\nsettings:\n${choice("dark")}\n${choice("light")}\n*/`;
+  return `/* @settings\nname: Themes\nid: themes\nsettings:\n${choice("dark")}\n${choice("light")}\n*/`;
 }
 
 /**
@@ -112,7 +112,7 @@ export function obsidianSnippet(themes: readonly Theme[], fallbackFamily = "toul
     ...Object.values(fallback).map((t) => palette(t, mode(t))),
     ...themes.filter((t) => !Object.values(fallback).includes(t)).map((t) => palette(t, `${mode(t)}.${className(t)}`)),
   ];
-  return `/* Scene Themes for Obsidian's Minimal theme. Generated: https://github.com/jeanbaptistem/themes */
+  return `/* Themes for Obsidian's Minimal theme. Generated: https://github.com/jeanbaptistem/themes */
 
 ${settings(themes, fallback)}
 
@@ -139,7 +139,7 @@ export const app: App = {
   name: "Obsidian",
   release: "files",
   files: (themes) => [
-    { path: "scene-themes.css", content: obsidianSnippet(themes) },
+    { path: "themes.css", content: obsidianSnippet(themes) },
     { path: "minimal-layout.css", content: readFileSync(join(import.meta.dirname, "obsidian-layout.css"), "utf8") },
   ],
 };

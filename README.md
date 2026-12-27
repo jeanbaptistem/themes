@@ -1,4 +1,4 @@
-# Scene Themes
+# Themes
 
 Color themes that each start from a photo. One config file per theme is turned into files for VS Code, Obsidian,
 Claude Code, pi, Ghostty, Rex and btop.
@@ -20,12 +20,12 @@ Download the file for your app from the [latest release](https://github.com/jean
 
 | App | File | How |
 |---|---|---|
-| VS Code | `scene-themes.vsix` | Extensions view, `...` menu, "Install from VSIX", then pick a color theme. |
-| Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `scene-themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. You get Toulouse in dark and light mode; the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin adds a menu to pick another theme. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
-| Claude Code | `scene-themes-claude-code.zip` | Unzip, then `claude plugin marketplace add ./scene-themes-claude-code` and `claude plugin install scene-themes@scene-themes`. Pick the theme with `/theme`. |
-| pi | `scene-themes-pi.zip` | Unzip, then `pi install ./scene-themes-pi`. Pick the theme with `/settings`. |
-| Ghostty | `scene-themes-ghostty.zip` | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
-| Rex on macOS | `scene-themes-ghostty.zip` | Unzip, then import a file in the app. |
+| VS Code | `themes.vsix` | Extensions view, `...` menu, "Install from VSIX", then pick a color theme. |
+| Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. You get Toulouse in dark and light mode; the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin adds a menu to pick another theme. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
+| Claude Code | `themes-claude-code.zip` | Unzip, then `claude plugin marketplace add ./themes-claude-code` and `claude plugin install themes@themes`. Pick the theme with `/theme`. |
+| pi | `themes-pi.zip` | Unzip, then `pi install ./themes-pi`. Pick the theme with `/settings`. |
+| Ghostty | `themes-ghostty.zip` | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
+| Rex on macOS | `themes-ghostty.zip` | Unzip, then import a file in the app. |
 | Rex on Windows | `toulouse.ini`, `toulouse_light.ini`, `nordic_winter.ini` | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
 | btop | `toulouse.theme`, `toulouse-light.theme`, `nordic-winter.theme` | Copy to `~/.config/btop/themes/`. |
 

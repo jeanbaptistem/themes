@@ -12,10 +12,10 @@ mkdirSync(out);
 for (const [id, app] of Object.entries(apps)) {
   const source = join(ROOT, "dist", id);
   if (app.release === "vsix") {
-    execFileSync("npx", ["vsce", "package", "--no-dependencies", "--out", join(out, "scene-themes.vsix")], { cwd: source, stdio: "inherit" });
+    execFileSync("npx", ["vsce", "package", "--no-dependencies", "--out", join(out, "themes.vsix")], { cwd: source, stdio: "inherit" });
   } else if (app.release === "zip") {
     // Zipped from a folder of the same name, so unpacking does not spill files.
-    const folder = `scene-themes-${id}`;
+    const folder = `themes-${id}`;
     cpSync(source, join(out, folder), { recursive: true });
     execFileSync("python3", ["-m", "zipfile", "-c", `${folder}.zip`, folder], { cwd: out });
     rmSync(join(out, folder), { recursive: true });

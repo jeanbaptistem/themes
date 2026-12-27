@@ -1,10 +1,10 @@
 | App | File | Themes in it |
 |---|---|---|
-| VS Code | `scene-themes.vsix` | all |
-| Obsidian | `scene-themes.css` | all |
-| Claude Code | `scene-themes-claude-code.zip` | all |
-| pi | `scene-themes-pi.zip` | all |
-| Ghostty, Rex for macOS | `scene-themes-ghostty.zip` | all |
+| VS Code | `themes.vsix` | all |
+| Obsidian | `themes.css` | all |
+| Claude Code | `themes-claude-code.zip` | all |
+| pi | `themes-pi.zip` | all |
+| Ghostty, Rex for macOS | `themes-ghostty.zip` | all |
 | Rex for Windows | `*.ini` | one per file |
 | btop | `*.theme` | one per file |
 

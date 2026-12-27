@@ -63,9 +63,9 @@ export const app: App = {
   files: (themes, version) => [
     {
       path: ".claude-plugin/marketplace.json",
-      content: json({ name: "scene-themes", description: DESCRIPTION, owner: { name: "jeanbaptistem" }, plugins: [{ name: "scene-themes", source: "./plugin", description: DESCRIPTION }] }),
+      content: json({ name: "themes", description: DESCRIPTION, owner: { name: "jeanbaptistem" }, plugins: [{ name: "themes", source: "./plugin", description: DESCRIPTION }] }),
     },
-    { path: "plugin/.claude-plugin/plugin.json", content: json({ name: "scene-themes", version, license: "MIT", description: DESCRIPTION, author: { name: "jeanbaptistem" }, homepage: "https://github.com/jeanbaptistem/themes" }) },
+    { path: "plugin/.claude-plugin/plugin.json", content: json({ name: "themes", version, license: "MIT", description: DESCRIPTION, author: { name: "jeanbaptistem" }, homepage: "https://github.com/jeanbaptistem/themes" }) },
     license("plugin/LICENSE"),
     ...themes.map((t) => ({ path: `plugin/themes/${t.id}.json`, content: claude(t) })),
   ],

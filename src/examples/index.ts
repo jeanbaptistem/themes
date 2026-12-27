@@ -17,11 +17,11 @@ const tokens = (t: Theme): string => json({
   syntax: Object.fromEntries(Object.entries(t.syntax).map(([role, hue]) => [role, t.ansi[hue]])),
 });
 
-const home = (themes: readonly Theme[]): string => document("Scene Themes", `<style>
+const home = (themes: readonly Theme[]): string => document("Themes", `<style>
 @font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist.woff2)}
 *{box-sizing:border-box;margin:0}body{background:#161616;color:#e8e8e8;font:1.1rem/1.5 Geist,system-ui,sans-serif}main{max-width:52rem;margin:0 auto;padding:4rem 1.6rem}
 h1{font-size:2.6rem;font-weight:600;letter-spacing:-.03em;margin-bottom:2rem}a{display:block;color:inherit;text-decoration:none;margin-bottom:2.4rem}img{display:block;width:100%;margin-top:.8rem}a:hover b,a:focus-visible b{text-decoration:underline}span{color:#a8a8a8}
-</style><main><h1>Scene Themes</h1>${themes.filter((t) => layouts[t.family]).map((t) => `<a href="${t.id}/"><b>${t.name}</b> <span>${t.tagline}</span><img src="${t.id}/preview.svg" alt=""></a>`).join("")}</main>`);
+</style><main><h1>Themes</h1>${themes.filter((t) => layouts[t.family]).map((t) => `<a href="${t.id}/"><b>${t.name}</b> <span>${t.tagline}</span><img src="${t.id}/preview.svg" alt=""></a>`).join("")}</main>`);
 
 export const examples = (themes: readonly Theme[]): readonly OutputFile[] => [
   { path: "index.html", content: home(themes) },

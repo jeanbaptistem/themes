@@ -63,5 +63,5 @@ test("Obsidian snippet offers every theme, and defines each variable in each pal
   const palettes = css.split("\n}").filter((block) => block.includes("--st-base:"));
   assert.equal(palettes.length, themes.length);
   for (const block of palettes) for (const name of used) assert.ok(block.includes(`${name}:`), name);
-  for (const t of themes) assert.ok(css.includes(`value: scene-${t.appearance}-${t.family}`), t.name);
+  for (const t of themes) assert.ok(css.includes(`value: themes-${t.appearance}-${t.family}`), t.name);
 });
