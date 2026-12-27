@@ -1,5 +1,5 @@
 import type { Theme } from "../theme.ts";
-import { baseCss, each, github, githubCss, palette, paletteCss, per, scope, type Example } from "./parts.ts";
+import { baseCss, each, github, githubCss, palette, paletteCss, per, scope, type Look } from "./parts.ts";
 
 const css = `
 .top{position:sticky;top:0;z-index:1;background:var(--s-base);border-bottom:1px solid var(--s-line)}
@@ -51,7 +51,7 @@ set(["dark", "light"].includes(wanted) ? wanted : matchMedia("(prefers-color-sch
 if (root.dataset.theme === "dark") toggle.style.setProperty("--turn", ++turns * 180 + "deg");`;
 
 /** One page for a dark and a light variant: the layout is drawn once, and the switch only changes the colors and a few words. */
-export function page(variants: readonly Theme[], { css: ownCss, picture, caption, toggle, main }: Example): string {
+export function page(variants: readonly Theme[], { css: ownCss, picture, caption, toggle, main }: Look): string {
   const dark = variants.find((t) => t.appearance === "dark")!;
   const header = `<header class="opening"><div>${picture}${caption}</div>
 <div><h1>${dark.name}</h1><p class="tagline">${per(variants, (t) => t.tagline)}</p>${palette(variants)}

@@ -29,7 +29,7 @@ interface parts, with a switch between dark and light.
 
 | Toulouse | Toulouse Light |
 |---|---|
-| [![Toulouse](examples/toulouse/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/#dark) | [![Toulouse Light](examples/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/#light) |
+| [![Toulouse](https://jeanbaptistem.github.io/themes/toulouse/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/#dark) | [![Toulouse Light](https://jeanbaptistem.github.io/themes/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/#light) |
 
 Function names, types and keywords are what you scan code for, so they get the most saturated colors, and
 strings, constants and comments stay quieter. Every theme is tested for contrast, and for colors that color-blind readers
@@ -41,7 +41,7 @@ Needs Node 24 or later.
 
 ```sh
 npm install
-npm run build                                     # every app and theme, in dist/<app>/
+npm run build                                     # every app and theme in dist/<app>/, the website in dist/site/
 npm run build -- --app obsidian                   # one app
 npm run build -- --app vscode --theme toulouse    # one app, one theme
 npm run try -- toulouse                           # recolors the current terminal pane, Enter restores it
@@ -56,20 +56,22 @@ Each folder in `themes/` is a theme, with `dark.tokens.json`, `light.tokens.json
 - `surface`, `text`, `ansi`, `role` and `syntax` say where a color is used, by reference: `{color.brick}`, `{ansi.blue}`.
 - `load` holds the three fills of a graph.
 
-They hold only what is chosen by hand. `src/theme.ts` mixes every other surface, text color and tint from those, and the
-result is in `examples/<theme>/theme.tokens.json`, in the same format, for any tool that reads design tokens.
+They hold only what is chosen by hand. `src/theme.ts` mixes every other surface, text color and tint from those.
+The website has the result in the same format, for any tool that reads design tokens:
+[Toulouse](https://jeanbaptistem.github.io/themes/toulouse/theme.tokens.json), [Toulouse Light](https://jeanbaptistem.github.io/themes/toulouse-light/theme.tokens.json).
 
 1. Copy a folder in `themes/` and edit the files. `uv run tools/measure.py photo.jpg` lists the hues of a photo.
 2. Run `npm run check`. It fails when a color is too faint to read, or when two colors that sit next to each other look too
    similar.
-3. Run `npm run build`. It also writes `examples/<theme>/`, with a preview, the computed tokens and a design guide.
+3. Run `npm run build`. `dist/site/<theme>/` then has a preview, the computed tokens and a design guide.
 
-A new app is one module in `src/apps/`, listed in `src/apps/index.ts`.
+A new app is one module in `src/apps/`, listed in `src/apps/index.ts`. The website is built by `src/site/`, with its photos and
+fonts in `site/assets/`, and published on every push to `main`.
 
 ## Release
 
 ```sh
-npm version minor            # checks, rebuilds the examples, commits and tags
+npm version minor            # checks, commits and tags
 git push --follow-tags
 ```
 
@@ -79,4 +81,4 @@ several themes get one file with all of them; Rex for Windows and btop read one 
 ## License
 
 The code and the themes are under the [MIT license](LICENSE). The two Toulouse photos (CC BY-SA 4.0) and the fonts (SIL
-Open Font License) of the example pages keep their own licenses: see [CREDITS.md](CREDITS.md).
+Open Font License) of the website keep their own licenses: see [CREDITS.md](CREDITS.md).

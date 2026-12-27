@@ -3,7 +3,7 @@ import type { Specimens } from "./specimens.ts";
 import { hues, recipes, slots, type Hue, type Slot, type Theme } from "../theme.ts";
 
 /** What a family of themes brings to its page and to the welcome page. */
-export interface Example {
+export interface Look {
   readonly css: string;
   /** The picture under the title, and the styles it needs, its font included. */
   readonly picture: string;
@@ -22,7 +22,7 @@ export const githubCss = `.github{display:block;width:26px;height:26px;border-ra
 /** The colors of one variant, for the part of a page that has this `data-theme`. */
 export const scope = (t: Theme): string => `[data-theme=${t.appearance}]{${variables(t)};color-scheme:${t.appearance};${classes(t)}}\n`;
 
-/** Pages live in examples/<family>/ and share examples/assets/. */
+/** Pages live in <family>/ and share assets/, which is site/assets in the repo. */
 export const asset = (file: string): string => `../assets/${file}`;
 export const ratio = (a: Hex, b: Hex): string => contrast(a, b).toFixed(1);
 export const each = <T>(items: readonly T[], f: (item: T, i: number) => string): string => items.map(f).join("");

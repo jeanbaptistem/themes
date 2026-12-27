@@ -59,8 +59,8 @@ ${t.tagline}
 
 ${t.about}
 
-The page is \`examples/${t.family}/index.html\`, and the values for programs are in \`theme.tokens.json\`. All of it is
-generated from \`themes/${t.family}/${t.appearance}.tokens.json\`.
+The page is at <https://jeanbaptistem.github.io/themes/${t.family}/#${t.appearance}>, and the values for programs are in
+\`theme.tokens.json\`. All of it is generated from \`themes/${t.family}/${t.appearance}.tokens.json\`.
 
 ## Foundations
 

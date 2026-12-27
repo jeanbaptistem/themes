@@ -1,4 +1,4 @@
-import { asset, copy, each, matrix, pairs, per, ratio, screens, slotName, type Example } from "./parts.ts";
+import { asset, copy, each, matrix, pairs, per, ratio, screens, slotName, type Look } from "./parts.ts";
 import { pastel } from "./specimens.ts";
 import { roundComponents, roundCss } from "./toulouse-parts.ts";
 import { toggle, toggleCss } from "./toulouse-toggle.ts";
@@ -79,7 +79,7 @@ ${header}
 </main>`;
 }
 
-export const toulouse: Example = {
+export const toulouse: Look = {
   css: css + toggleCss,
   picture: bridge,
   pictureCss: shared,

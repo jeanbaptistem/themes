@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { hues, type Theme } from "../theme.ts";
-import { asset, each, github, githubCss, lines, scope, type Example } from "./parts.ts";
+import { asset, each, github, githubCss, lines, scope, type Look } from "./parts.ts";
 
-export interface Family { readonly family: string; readonly variants: readonly Theme[]; readonly example: Example }
+export interface Family { readonly family: string; readonly variants: readonly Theme[]; readonly look: Look }
 
 const sample = `«faint|// Foraine bricks, in cm.»
 «syn-keyword|const» «syn-constant|LENGTH» = «syn-constant|42»;
@@ -42,17 +42,17 @@ h2{grid-column:1/-1;font:700 7.5rem/.9 Display,sans-serif;letter-spacing:-.035em
 const droplet = readFileSync(join(import.meta.dirname, "droplet.js"), "utf8");
 
 /** Both variants on top of each other, in one layout. `droplet` decides which one shows where. A link covers each half. */
-function card({ family, variants, example }: Family): string {
+function card({ family, variants, look }: Family): string {
   const { name } = variants[0]!;
   const column = (t: Theme): string => `<div><div class="code">${lines(sample)}</div><div class="chips">${each(hues, (h) => `<i class="on-${h}"></i>`)}</div><p class="name">${t.appearance === "dark" ? "Dark" : "Light"}</p></div>`;
-  const side = (t: Theme): string => `<div class="side" data-theme="${t.appearance}" aria-hidden="true"><h2>${name}</h2>${column(t)}${example.picture}${column(t)}</div>`;
+  const side = (t: Theme): string => `<div class="side" data-theme="${t.appearance}" aria-hidden="true"><h2>${name}</h2>${column(t)}${look.picture}${column(t)}</div>`;
   const link = (t: Theme): string => `<a href="${family}/#${t.appearance}" aria-label="${name}, ${t.appearance}" draggable="false"></a>`;
   return `<div class="card">${each(variants, side)}${each(variants, link)}</div>`;
 }
 
 /** The welcome page. Its own colors are neutral, so that the themes are what stands out. */
 export function home(families: readonly Family[]): string {
-  return `<style>${each(families, ({ example }) => example.pictureCss)}${css}\n${each(families, ({ variants }) => each(variants, scope))}</style>
+  return `<style>${each(families, ({ look }) => look.pictureCss)}${css}\n${each(families, ({ variants }) => each(variants, scope))}</style>
 ${github}
 <main><h1>Themes</h1><p>Color themes built from photos, for VS Code, Claude Code, pi, Obsidian, Ghostty and more.</p>
 ${each(families, card)}</main>

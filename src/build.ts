@@ -1,12 +1,12 @@
-// Writes the files of every app to dist/<app>/, and the example pages to examples/.
-// Usage: npm run build [-- --app <name>] [-- --theme <id>]   (with a filter, the examples are left alone)
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+// Writes the files of every app to dist/<app>/, and the website to dist/site/.
+// Usage: npm run build [-- --app <name>] [-- --theme <id>]   (with a filter, the website is left alone)
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import manifest from "../package.json" with { type: "json" };
 import type { OutputFile } from "./apps/app.ts";
 import { apps } from "./apps/index.ts";
-import { examples } from "./examples/index.ts";
+import { site } from "./site/index.ts";
 import { themes } from "./themes.ts";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -30,4 +30,8 @@ for (const [id, app] of chosenApps) {
   rmSync(join(ROOT, "dist", id), { recursive: true, force: true });
   write(`dist/${id}`, app.files(chosenThemes, manifest.version));
 }
-if (!only.app && !only.theme) write("examples", examples(themes));
+if (!only.app && !only.theme) {
+  rmSync(join(ROOT, "dist/site"), { recursive: true, force: true });
+  write("dist/site", site(themes));
+  cpSync(join(ROOT, "site/assets"), join(ROOT, "dist/site/assets"), { recursive: true });
+}
