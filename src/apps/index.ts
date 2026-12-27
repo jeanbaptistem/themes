@@ -8,4 +8,4 @@ import { app as vscode } from "./vscode.ts";
 import type { App } from "./app.ts";
 
 /** Every app a theme can be generated for, by the name of its folder in dist/. To add one, write its module and list it here. */
-export const apps: Readonly<Record<string, App>> = { btop, "claude-code": claudeCode, ghostty, obsidian, pi, rex, vscode };
+export const apps: Readonly<Record<string, App>> = { vscode, "claude-code": claudeCode, pi, obsidian, ghostty, rex, btop };

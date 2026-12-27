@@ -1,9 +1,9 @@
 | App | File | Themes in it |
 |---|---|---|
 | VS Code | `themes.vsix` | all |
-| Obsidian | `themes.css` | all |
 | Claude Code | `themes-claude-code.zip` | all |
 | pi | `themes-pi.zip` | all |
+| Obsidian | `themes.css` | all |
 | Ghostty, Rex for macOS | `themes-ghostty.zip` | all |
 | Rex for Windows | `*.ini` | one per file |
 | btop | `*.theme` | one per file |

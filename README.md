@@ -1,7 +1,7 @@
 # Themes
 
-Color themes built from photos. One file of [design tokens](https://www.designtokens.org/) per theme is turned into files for VS Code, Obsidian,
-Claude Code, pi, Ghostty, Rex and btop.
+Color themes built from photos. One file of [design tokens](https://www.designtokens.org/) per theme is turned into files for
+VS Code, Claude Code, pi, Obsidian, Ghostty, Rex and btop.
 
 [Example pages](https://jeanbaptistem.github.io/themes/) show each theme in a terminal, in code and in common
 interface parts.
@@ -21,9 +21,9 @@ Download the file for your app from the [latest release](https://github.com/jean
 | App | File | How |
 |---|---|---|
 | VS Code | `themes.vsix` | Extensions view, `...` menu, "Install from VSIX", then pick a color theme. |
-| Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. It follows Obsidian's dark and light mode. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
 | Claude Code | `themes-claude-code.zip` | Unzip, then `claude plugin marketplace add ./themes-claude-code` and `claude plugin install themes@themes`. Pick the theme with `/theme`. |
 | pi | `themes-pi.zip` | Unzip, then `pi install ./themes-pi`. Pick the theme with `/settings`. |
+| Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. It follows Obsidian's dark and light mode. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
 | Ghostty | `themes-ghostty.zip` | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
 | Rex on macOS | `themes-ghostty.zip` | Unzip, then import a file in the app. |
 | Rex on Windows | `toulouse.ini`, `toulouse_light.ini` | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
@@ -41,7 +41,7 @@ Needs Node 24 or later.
 npm install
 npm run build                                     # every app and theme, in dist/<app>/
 npm run build -- --app obsidian                   # one app
-npm run build -- --app btop --theme toulouse      # one app, one theme
+npm run build -- --app vscode --theme toulouse    # one app, one theme
 npm run try -- toulouse                           # recolors the current terminal pane, Enter restores it
 ```
 

@@ -1,4 +1,3 @@
-import { apps } from "../apps/index.ts";
 import { hues, type Theme } from "../theme.ts";
 import { baseCss, classes, each, lines, variables, type Example } from "./parts.ts";
 import { pastel } from "./specimens.ts";
@@ -36,8 +35,7 @@ ${picture(t)}
 /** The welcome page: a band per theme, each in its own colors, fonts and pictures. */
 export function home(shown: readonly (readonly [Theme, Example])[]): string {
   const families = [...new Set(shown.map(([, example]) => example))];
-  const appNames = new Intl.ListFormat("en").format(Object.values(apps).map((app) => app.name));
-  const top = `<header class="top"><h1>Themes</h1><p>Color themes built from photos, for ${appNames}.</p><nav><a href="${REPO}/releases/latest">Download</a><a href="${REPO}">GitHub</a></nav></header>`;
+  const top = `<header class="top"><h1>Themes</h1><p>Color themes built from photos, for VS Code, Claude Code, pi, Obsidian, Ghostty and more.</p><nav><a href="${REPO}/releases/latest">Download</a><a href="${REPO}">GitHub</a></nav></header>`;
   const bands = each(shown, ([t, example], i) => `<section class="theme" id="${t.id}"><div class="in">${i === 0 ? top : ""}${glimpse(t, example)}${i === shown.length - 1 ? `<footer><p>${each(families, (f) => f.credits)}</p></footer>` : ""}</div></section>`);
   const scopes = each(shown, ([t]) => `#${t.id}{${variables(t)};color-scheme:${t.appearance};${classes(t)}}\n`);
   return `<style>${baseCss(shown[0]![0])}${each(families, (f) => f.css)}${css}\n${scopes}</style>\n<main>${bands}</main>`.replaceAll("../assets/", "assets/");
