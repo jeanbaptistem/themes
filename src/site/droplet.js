@@ -64,8 +64,9 @@ for (const card of document.querySelectorAll(".card")) {
     width = card.clientWidth;
     cols = Math.ceil(width / CELL) + 2 * PAD + 1;
     rows = Math.ceil(height / CELL) + 2 * PAD + 1;
-    size = clamp(width * 0.085, 40, 100);
-    limit = width * 0.27;
+    size = clamp(width * 0.12, 44, 150);
+    // How far from the middle the pointer can take its color: there the front of the drop is on the fifth of the six colors.
+    limit = width * 0.41 - size;
     rest = Float64Array.from({ length: rows }, (_, j) => width * (0.5 + 0.04 * Math.sin((2 * Math.PI * (j - PAD) * CELL) / height + 0.5)));
     push = new Float64Array(rows);
     speed = new Float64Array(rows);
@@ -87,7 +88,7 @@ for (const card of document.querySelectorAll(".card")) {
     if (way) {
       drop.vx += (260 * (pointer.x - drop.x) - 24 * drop.vx) * dt;
       drop.vy += (260 * (pointer.y - drop.y) - 24 * drop.vy) * dt;
-      drop.x += drop.vx * dt;
+      drop.x = clamp(drop.x + drop.vx * dt, width / 2 - (way < 0 ? limit : width), width / 2 + (way > 0 ? limit : width));
       drop.y += drop.vy * dt;
       drop.r += (size - drop.r) * (1 - Math.exp(-9 * dt));
     }
@@ -127,7 +128,7 @@ for (const card of document.querySelectorAll(".card")) {
 
   function touch(x, y) {
     if (!way) hold(x < borderAt(y) ? 1 : -1, x, y);
-    else if (way * (x - rest[rowOf(y)]) > limit) hold(-way, x, y);
+    else if (way * (x - width / 2) > limit) hold(-way, x, y);
     Object.assign(pointer, { x, y });
     start();
   }
