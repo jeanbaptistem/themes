@@ -4,8 +4,8 @@ Foraine brick and weathered copper under an evening sky.
 
 The page is the evening sky seen from under the Pont Neuf, and the text is the shade beneath its arch. Keywords are the orange-red of foraine brick, function names the blue of pastel and types the purple of the Toulouse violet. Those three are the most saturated colors, because they are what you scan code for. Borders, comments and labels use the grey-green copper that covers the dome of La Grave. ANSI 0 is a pale panel and 15 the darkest text, so an app that prints "white" text stays readable, and one that prints "black" text on the page does not.
 
-The page is `index.html`, and the values for programs are in `theme.tokens.json`. All three files are generated from
-`themes/toulouse/light.tokens.json`.
+The page is `examples/toulouse/index.html`, and the values for programs are in `theme.tokens.json`. All of it is
+generated from `themes/toulouse/light.tokens.json`.
 
 ## Foundations
 

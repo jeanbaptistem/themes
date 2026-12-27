@@ -4,8 +4,8 @@ Weathered copper in shade, sunlit brick and plane trees.
 
 The background is the shaded side of the dome of La Grave, a wooden frame covered in copper that has turned grey-green. Panels, borders, comments and labels are mixed from that background toward the copper in the sun. Keywords are the gold of brick at sunset, function names the blue of pastel and types the purple of the Toulouse violet. Those three are the most saturated colors, because they are what you scan code for.
 
-The page is `index.html`, and the values for programs are in `theme.tokens.json`. All three files are generated from
-`themes/toulouse/dark.tokens.json`.
+The page is `examples/toulouse/index.html`, and the values for programs are in `theme.tokens.json`. All of it is
+generated from `themes/toulouse/dark.tokens.json`.
 
 ## Foundations
 

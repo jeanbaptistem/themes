@@ -1,42 +1,65 @@
 import { hues, type Theme } from "../theme.ts";
-import { baseCss, classes, each, lines, variables, type Example } from "./parts.ts";
-import { pastel } from "./specimens.ts";
+import { asset, each, github, githubCss, lines, scope, type Example } from "./parts.ts";
 
-const REPO = "https://github.com/jeanbaptistem/themes";
+export interface Family { readonly family: string; readonly variants: readonly Theme[]; readonly example: Example }
+
+const sample = `«faint|// Foraine bricks, in cm.»
+«syn-keyword|const» «syn-constant|LENGTH» = «syn-constant|42»;
+
+«syn-keyword|function» «syn-function|lay»(arch: «syn-type|Arch») {
+  «syn-function|log»(«syn-string|"rive gauche"»);
+  «syn-keyword|return» arch.span / «syn-constant|LENGTH»;
+}`;
+
+/** The light side of a card: everything right of a wavy line. The picture is twice as wide as the card, so the line can slide. */
+const wave = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M99 0C106 12 107 22 101 36S92 60 97 74S106 90 102 100H200V0Z"/></svg>')}")`;
 
 const css = `
-.theme{background:var(--s-base);color:var(--t-body)}
-.in{max-width:64rem;margin:0 auto;padding:3rem 1.8rem 5.5rem}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 2rem;margin-bottom:3.6rem}
-h1{font:700 1.7rem/1.1 Display,sans-serif;color:var(--t-strong);letter-spacing:-.02em}
-.top p{flex:1 1 22rem;color:var(--t-muted)}a{color:var(--second);text-underline-offset:.2em}nav{display:flex;gap:1.4rem}
-.glimpse{display:grid;grid-template-columns:1.2fr 1fr;gap:2.4rem;align-items:end}.glimpse>*{min-width:0}
-h2{font:700 6rem/.86 Display,sans-serif;color:var(--t-strong);letter-spacing:-.035em}
-.tagline{font-size:1.35rem;line-height:1.4;margin:1.3rem 0 1.8rem;max-width:26ch;text-wrap:balance}
-.palette{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;font-size:.75rem;line-height:1.25;color:var(--t-muted)}
-.palette i{display:block;height:3.2rem;border-radius:.6rem}.palette i+i{height:1.3rem;margin:.3rem 0 .45rem}
-.more{display:inline-block;margin-top:1.8rem;padding:.45rem 1.1rem;border-radius:.6rem;background:var(--accent);color:var(--a-black);font-weight:600;text-decoration:none}
-.more:hover{text-decoration:underline}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.glimpse .screen{align-self:stretch;font-size:.82rem;border:1px solid var(--s-line);border-radius:.6rem}
-footer{margin-top:4rem;font-size:.9rem;color:var(--t-muted)}
-@media(max-width:1020px){.glimpse{grid-template-columns:1fr}}
-@media(max-width:820px){.in{padding-inline:1.2rem}h2{font-size:3.6rem}}
-@media(max-width:480px){.palette{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.9rem}}`;
+@font-face{font-family:Sans;font-weight:100 900;src:url(${asset("Geist.woff2")})}
+@font-face{font-family:Mono;font-weight:100 900;src:url(${asset("GeistMono.woff2")})}
+:root{color-scheme:light dark;font-size:125%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:light-dark(#fff,#111);color:light-dark(#1b1b1b,#ededed);font:1rem/1.55 Sans,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+${githubCss}
+.github{position:absolute;top:.6rem;right:.9rem}
+main{max-width:64rem;margin:0 auto;padding:4.5rem 1.8rem 3rem}
+h1{font-size:4.6rem;font-weight:600;line-height:1;letter-spacing:-.05em}
+h1+p{font-size:1.25rem;line-height:1.45;max-width:36ch;margin:1.1rem 0 3rem;color:light-dark(#565656,#a6a6a6)}
+a{color:inherit;text-underline-offset:.2em}
+.card{display:grid;overflow:hidden;border-radius:.6rem;text-decoration:none}
+.card:focus-visible{outline:3px solid light-dark(#1b1b1b,#ededed);outline-offset:4px}
+.side{grid-area:1/1;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1.6rem 2rem;align-items:end;padding:2.6rem 2.2rem 2.2rem;background:var(--s-base);color:var(--t-body)}
+/* Cut short of the right edge, where it would show through the round corners. */
+.side[data-theme=dark]{clip-path:inset(0 25% 0 0)}
+.side[data-theme=light]{mask:${wave} 50% 0/200% 100%;transition:mask-position .7s cubic-bezier(.3,0,.2,1)}
+.card:is(:hover,:focus-visible) .side[data-theme=light]{mask-position:42% 0}
+h2{grid-column:1/-1;font:700 7.5rem/.9 Display,sans-serif;letter-spacing:-.035em;text-align:center;color:var(--t-strong)}
+.code{font:.8rem/1.65 Mono,ui-monospace,monospace;white-space:pre}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:1.1rem 0 .7rem}.chips i{height:1.7rem;border-radius:.35rem}
+.name{font-size:.9rem;color:var(--t-muted)}
+.more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;margin-top:1rem}.more a{font-weight:600}
+.more span,footer{color:light-dark(#565656,#a6a6a6)}
+footer{margin-top:4rem;font-size:.85rem}
+@media(max-width:1020px){.side{grid-template-columns:1fr 1fr;padding:2rem 1.6rem 1.6rem}.side .hero{grid-column:1/-1;max-width:32rem;width:100%;margin:0 auto}.side .hero+div{order:1}.side h2+div{order:1}}
+@media(max-width:820px){main{padding-inline:1.2rem}h1{font-size:3.6rem}h2{font-size:3.6rem}}
+@media(max-width:700px){.side{grid-template-columns:minmax(0,1fr)}.side .hero+div{display:none}.side h2+div{justify-self:center}.name{display:none}}
+@media(max-width:380px){.side{padding-inline:1.2rem}h2{font-size:2.9rem}.code{font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){.side{transition:none!important}}`;
 
-const glimpse = (t: Theme, { picture }: Example): string => `<div class="glimpse">
-${picture(t)}
-<div><h2>${t.name.replace(" ", "<br>")}</h2><p class="tagline">${t.tagline}</p>
-<ul class="palette">${each(hues, (h) => `<li><i class="on-${h}"></i><i style="background:var(--a-bright${h[0]!.toUpperCase()}${h.slice(1)})"></i>${t.hues[h].name}</li>`)}</ul>
-<a class="more" href="${t.id}/">See ${t.name}</a></div>
-<div class="screen">${lines(pastel.code[0]!.text.split("\n\n").at(-1)!)}</div>
-<div class="screen">${lines(pastel.diff.split("\n").slice(4, 9).join("\n"))}</div>
-</div>`;
+/** Both variants on top of each other, in one layout. The wave decides which one shows, so the sides hold the same code. */
+function card({ family, variants, example }: Family): string {
+  const { name } = variants[0]!;
+  const column = (label: string): string => `<div><div class="code">${lines(sample)}</div><div class="chips">${each(hues, (h) => `<i class="on-${h}"></i>`)}</div><p class="name">${label}</p></div>`;
+  const side = (t: Theme, i: number): string => `<div class="side" data-theme="${t.appearance}"${i ? ' aria-hidden="true"' : ""}><h2>${name}</h2>${column("Dark")}${example.picture}${column("Light")}</div>`;
+  return `<a class="card" href="${family}/" aria-label="${name}, dark and light">${each(variants, side)}</a>
+<p class="more"><a href="${family}/">See ${name}</a><span>Dark and light, from photos of the city</span></p>`;
+}
 
-/** The welcome page: a band per theme, each in its own colors, fonts and pictures. */
-export function home(shown: readonly (readonly [Theme, Example])[]): string {
-  const families = [...new Set(shown.map(([, example]) => example))];
-  const top = `<header class="top"><h1>Themes</h1><p>Color themes built from photos, for VS Code, Claude Code, pi, Obsidian, Ghostty and more.</p><nav><a href="${REPO}/releases/latest">Download</a><a href="${REPO}">GitHub</a></nav></header>`;
-  const bands = each(shown, ([t, example], i) => `<section class="theme" id="${t.id}"><div class="in">${i === 0 ? top : ""}${glimpse(t, example)}${i === shown.length - 1 ? `<footer><p>${each(families, (f) => f.credits)}</p></footer>` : ""}</div></section>`);
-  const scopes = each(shown, ([t]) => `#${t.id}{${variables(t)};color-scheme:${t.appearance};${classes(t)}}\n`);
-  return `<style>${baseCss(shown[0]![0])}${each(families, (f) => f.css)}${css}\n${scopes}</style>\n<main>${bands}</main>`.replaceAll("../assets/", "assets/");
+/** The welcome page. Its own colors are neutral, so that the themes are what stands out. */
+export function home(families: readonly Family[]): string {
+  return `<style>${each(families, ({ example }) => example.pictureCss)}${css}\n${each(families, ({ variants }) => each(variants, scope))}</style>
+${github}
+<main><h1>Themes</h1><p>Color themes built from photos, for VS Code, Claude Code, pi, Obsidian, Ghostty and more.</p>
+${each(families, card)}
+<footer>${each(families, ({ example }) => example.pictureCredit)}</footer></main>`.replaceAll("../assets/", "assets/");
 }

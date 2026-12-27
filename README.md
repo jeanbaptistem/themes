@@ -24,12 +24,12 @@ VS Code, Claude Code, pi, Obsidian, Ghostty, Rex and btop.
 
 ## Preview
 
-[Example pages](https://jeanbaptistem.github.io/themes/) show each theme in a terminal, in code and in common
-interface parts.
+The [Toulouse page](https://jeanbaptistem.github.io/themes/toulouse/) shows the theme in a terminal, in code and in common
+interface parts, with a switch between dark and light.
 
 | Toulouse | Toulouse Light |
 |---|---|
-| [![Toulouse](examples/toulouse/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/) | [![Toulouse Light](examples/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse-light/) |
+| [![Toulouse](examples/toulouse/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/#dark) | [![Toulouse Light](examples/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/#light) |
 
 Function names, types and keywords are what you scan code for, so they get the most saturated colors, and
 strings, constants and comments stay quieter. Every theme is tested for contrast, and for colors that color-blind readers
