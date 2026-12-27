@@ -3,12 +3,12 @@
 Color themes that each start from a photo. One config file per theme is turned into files for VS Code, Obsidian,
 Claude Code, pi, Ghostty, Rex and btop.
 
-[Example pages](https://jeanbaptistem.github.io/scene-themes/) show each theme in a terminal, in code and in common
+[Example pages](https://jeanbaptistem.github.io/themes/) show each theme in a terminal, in code and in common
 interface parts.
 
 | Toulouse | Toulouse Light | Nordic Winter |
 |---|---|---|
-| [![Toulouse](examples/toulouse/preview.svg)](https://jeanbaptistem.github.io/scene-themes/toulouse/) | [![Toulouse Light](examples/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/scene-themes/toulouse-light/) | [![Nordic Winter](examples/nordic-winter/preview.svg)](https://jeanbaptistem.github.io/scene-themes/nordic-winter/) |
+| [![Toulouse](examples/toulouse/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/) | [![Toulouse Light](examples/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse-light/) | [![Nordic Winter](examples/nordic-winter/preview.svg)](https://jeanbaptistem.github.io/themes/nordic-winter/) |
 
 Function names, types and keywords are what you scan code for, so Toulouse gives them its most saturated colors, and
 strings, constants and comments stay quieter. Every theme is tested for contrast, and for colors that color-blind readers
@@ -16,7 +16,7 @@ could confuse.
 
 ## Install
 
-Download the file for your app from the [latest release](https://github.com/jeanbaptistem/scene-themes/releases/latest).
+Download the file for your app from the [latest release](https://github.com/jeanbaptistem/themes/releases/latest).
 
 | App | File | How |
 |---|---|---|

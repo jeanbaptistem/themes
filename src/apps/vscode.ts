@@ -203,7 +203,7 @@ const label = (t: Theme, themes: readonly Theme[]): string =>
 
 export const vscodeManifest = (themes: readonly Theme[], version: string): string => json({
   name: "scene-themes", displayName: "Scene Themes", description: "Color themes built from photos: Nordic Winter and Toulouse.",
-  version, publisher: "jeanbaptistem", repository: { type: "git", url: "https://github.com/jeanbaptistem/scene-themes" },
+  version, publisher: "jeanbaptistem", repository: { type: "git", url: "https://github.com/jeanbaptistem/themes" },
   engines: { vscode: "^1.90.0" }, categories: ["Themes"],
   contributes: {
     themes: themes.map((t) => ({ label: label(t, themes), uiTheme: t.appearance === "dark" ? "vs-dark" : "vs", path: `./themes/${t.id}.json` })),

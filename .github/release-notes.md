@@ -8,4 +8,4 @@
 | Rex for Windows | `*.ini` | one per file |
 | btop | `*.theme` | one per file |
 
-`minimal-layout.css` is optional, for Obsidian. The [README](https://github.com/jeanbaptistem/scene-themes#install) says how to install each one.
+`minimal-layout.css` is optional, for Obsidian. The [README](https://github.com/jeanbaptistem/themes#install) says how to install each one.

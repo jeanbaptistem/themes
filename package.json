@@ -6,7 +6,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jeanbaptistem/scene-themes.git"
+    "url": "git+https://github.com/jeanbaptistem/themes.git"
   },
   "engines": {
     "node": ">=24"

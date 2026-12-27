@@ -112,7 +112,7 @@ export function obsidianSnippet(themes: readonly Theme[], fallbackFamily = "toul
     ...Object.values(fallback).map((t) => palette(t, mode(t))),
     ...themes.filter((t) => !Object.values(fallback).includes(t)).map((t) => palette(t, `${mode(t)}.${className(t)}`)),
   ];
-  return `/* Scene Themes for Obsidian's Minimal theme. Generated: https://github.com/jeanbaptistem/scene-themes */
+  return `/* Scene Themes for Obsidian's Minimal theme. Generated: https://github.com/jeanbaptistem/themes */
 
 ${settings(themes, fallback)}
 
