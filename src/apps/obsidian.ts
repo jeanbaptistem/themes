@@ -87,36 +87,29 @@ const editor: readonly (readonly [color: string, classes: string])[] = [
 
 const className = (t: Theme): string => `themes-${t.appearance}-${t.family}`;
 
-/** A block the Style Settings plugin reads: one dropdown per mode, which puts the class of the choice on the body. */
-function settings(themes: readonly Theme[], fallback: Readonly<Record<Theme["appearance"], Theme>>): string {
-  const choice = (appearance: Theme["appearance"]): string => {
-    const options = themes.filter((t) => t.appearance === appearance).map((t) => `        - label: ${t.name}\n          value: ${className(t)}`);
-    return `    - id: themes-${appearance}\n      title: ${cap(appearance)} theme\n      type: class-select\n      allowEmpty: false\n      default: ${className(fallback[appearance])}\n      options:\n${options.join("\n")}`;
-  };
-  return `/* @settings\nname: Themes\nid: themes\nsettings:\n${choice("dark")}\n${choice("light")}\n*/`;
+/** A block the Style Settings plugin reads: a dropdown per mode that has a choice. It puts the class of the choice on the body. */
+function settings(themes: readonly Theme[]): string {
+  const menus = Object.values(Object.groupBy(themes, (t) => t.appearance)).filter((group) => group.length > 1).map((group) => {
+    const options = group.map((t) => `        - label: ${t.name}\n          value: ${className(t)}`).join("\n");
+    const { appearance } = group[0]!;
+    return `    - id: themes-${appearance}\n      title: ${cap(appearance)} theme\n      type: class-select\n      allowEmpty: false\n      default: ${className(group[0]!)}\n      options:\n${options}\n`;
+  });
+  return menus.length ? `/* @settings\nname: Themes\nid: themes\nsettings:\n${menus.join("")}*/\n\n` : "";
 }
 
 /**
- * One CSS snippet with every theme, for the Minimal theme. Obsidian's mode picks dark or light, and the Style Settings
- * plugin picks the theme of each mode. Without that plugin, the fallback family applies.
+ * One CSS snippet with every theme, for the Minimal theme. Obsidian's mode picks dark or light. The first theme of a mode is
+ * the default, and the Style Settings plugin picks another.
  */
-export function obsidianSnippet(themes: readonly Theme[], fallbackFamily = "toulouse"): string {
-  const pick = (appearance: Theme["appearance"]): Theme => {
-    const candidates = themes.filter((t) => t.appearance === appearance);
-    return candidates.find((t) => t.family === fallbackFamily) ?? candidates[0]!;
-  };
-  const fallback = { dark: pick("dark"), light: pick("light") };
+export function obsidianSnippet(themes: readonly Theme[]): string {
+  const isDefault = (t: Theme): boolean => themes.find((o) => o.appearance === t.appearance) === t;
   // Doubled class: outranks Minimal's named schemes, whichever is selected in its settings.
   const mode = (t: Theme): string => `body.theme-${t.appearance}.theme-${t.appearance}`;
-  const palettes = [
-    ...Object.values(fallback).map((t) => palette(t, mode(t))),
-    ...themes.filter((t) => !Object.values(fallback).includes(t)).map((t) => palette(t, `${mode(t)}.${className(t)}`)),
-  ];
+  const palettes = [...themes].sort((a, b) => Number(isDefault(b)) - Number(isDefault(a)))
+    .map((t) => palette(t, isDefault(t) ? mode(t) : `${mode(t)}.${className(t)}`));
   return `/* Themes for Obsidian's Minimal theme. Generated: https://github.com/jeanbaptistem/themes */
 
-${settings(themes, fallback)}
-
-${palettes.join("\n\n")}
+${settings(themes)}${palettes.join("\n\n")}
 
 body.theme-dark.theme-dark,
 body.theme-light.theme-light {

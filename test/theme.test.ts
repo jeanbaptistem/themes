@@ -93,8 +93,7 @@ for (const t of themes) {
       atLeast(distance(a.red, a.yellow), 12, "red/yellow");
     });
 
-    // Nordic Winter was approved before this rule: its strings are more saturated than its functions.
-    test("functions, types and keywords are the most colorful roles", { skip: t.id === "nordic-winter" }, () => {
+    test("functions, types and keywords are the most colorful roles", () => {
       const chroma = (role: keyof typeof t.syntax): number => toLch(a[t.syntax[role]]).c;
       const quiet = Math.max(chroma("string"), chroma("constant"));
       for (const role of ["function", "type", "keyword"] as const) atLeast(chroma(role), quiet + 0.015, `${role} over strings and constants`);

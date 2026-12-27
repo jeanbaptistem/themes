@@ -1,26 +1,19 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parse } from "smol-toml";
 import { z } from "zod";
-import { configSchema, derive, type Theme } from "./theme.ts";
+import { derive, tokensSchema, type Appearance, type Theme } from "./theme.ts";
 
-const ROOT = join(import.meta.dirname, "../themes");
+const ROOT = join(import.meta.dirname, "..");
 
-function load(family: string, file: string): Theme {
-  const path = `themes/${family}/${file}`;
-  const result = configSchema.safeParse(parse(readFileSync(join(ROOT, family, file), "utf8")));
-  if (!result.success) throw new Error(`${path} is not a valid theme:\n${z.prettifyError(result.error)}`);
-  if (`${result.data.appearance}.toml` !== file) throw new Error(`${path} says appearance = "${result.data.appearance}"`);
+function load(path: string): Theme {
+  const [, family, variant] = /^themes[\\/]([\w-]+)[\\/](dark|light)\.tokens\.json$/.exec(path) ?? [];
+  if (!family || !variant) throw new Error(`${path}: expected themes/<name>/dark.tokens.json or light.tokens.json`);
   try {
-    return derive(family, result.data);
+    return derive(family, variant as Appearance, tokensSchema.parse(JSON.parse(readFileSync(join(ROOT, path), "utf8"))));
   } catch (error) {
-    throw new Error(`${path}: ${(error as Error).message}`);
+    throw new Error(`${path}: ${error instanceof z.ZodError ? z.prettifyError(error) : (error as Error).message}`);
   }
 }
 
-/** Every theme: one folder per family in themes/, with dark.toml, light.toml or both. */
-export const themes: readonly Theme[] = readdirSync(ROOT, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .flatMap(({ name }) => ["dark.toml", "light.toml"].filter((file) => readdirSync(join(ROOT, name)).includes(file)).map((file) => load(name, file)));
-
-export const familyOf = (family: string): readonly Theme[] => themes.filter((t) => t.family === family);
+/** Every theme: one folder per family in themes/, with a dark file, a light one or both. */
+export const themes: readonly Theme[] = globSync("themes/*/*.tokens.json", { cwd: ROOT }).sort().map(load);

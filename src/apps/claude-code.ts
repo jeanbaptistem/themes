@@ -1,5 +1,5 @@
 import type { Theme } from "../theme.ts";
-import { brightSlot, json, license, type App } from "./app.ts";
+import { brightSlot, DESCRIPTION, json, license, type App } from "./app.ts";
 
 /** Claude Code rounds diff colors to xterm-256, so these are exact entries of that table. */
 const claudeDiff = {
@@ -53,8 +53,6 @@ function claude(t: Theme): string {
   };
   return json({ name: t.name, base: `${t.appearance}-ansi`, overrides }, 2);
 }
-
-const DESCRIPTION = "Color themes built from photos: Nordic Winter and Toulouse";
 
 /** A marketplace with one plugin that carries every theme. The JSON files also work alone, in ~/.claude/themes. */
 export const app: App = {

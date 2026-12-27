@@ -1,0 +1,70 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Foraine brick and weathered copper under an evening sky.",
+  "color": {
+    "$type": "color",
+    "$description": "The page is the evening sky seen from under the Pont Neuf, and the text is the shade beneath its arch. Keywords are the orange-red of foraine brick, function names the blue of pastel and types the purple of the Toulouse violet. Those three are the most saturated colors, because they are what you scan code for. Borders, comments and labels use the grey-green copper that covers the dome of La Grave. ANSI 0 is a pale panel and 15 the darkest text, so an app that prints \"white\" text stays readable, and one that prints \"black\" text on the page does not.",
+    "vault-shade": { "$value": { "colorSpace": "oklch", "components": [0.1887, 0.0215, 56] } },
+    "copper-in-shade": { "$value": { "colorSpace": "oklch", "components": [0.4321, 0.0143, 169.6] } },
+    "weathered-copper": { "$value": { "colorSpace": "oklch", "components": [0.5967, 0.0217, 147.7] } },
+    "evening-light": { "$value": { "colorSpace": "oklch", "components": [0.955, 0.0287, 91.6] } },
+    "cloud-edge": { "$value": { "colorSpace": "oklch", "components": [0.9968, 0.0157, 106.7] } },
+    "occitan-red": { "$value": { "colorSpace": "oklch", "components": [0.41, 0.166, 24] }, "$description": "The red behind the gold cross of Toulouse, in a deep shade." },
+    "occitan-red-bright": { "$value": { "colorSpace": "oklch", "components": [0.345, 0.135, 24] } },
+    "plane-tree": { "$value": { "colorSpace": "oklch", "components": [0.485, 0.13, 144] }, "$description": "Leaves in the shade, a dark and cool green." },
+    "plane-tree-bright": { "$value": { "colorSpace": "oklch", "components": [0.385, 0.11, 144] } },
+    "brick": { "$value": { "colorSpace": "oklch", "components": [0.517, 0.151, 44] }, "$description": "Fired clay, an orange that is almost red." },
+    "brick-bright": { "$value": { "colorSpace": "oklch", "components": [0.41, 0.118, 44] } },
+    "pastel": { "$value": { "colorSpace": "oklch", "components": [0.495, 0.244, 263] }, "$description": "The strongest color here, under the name of the city's blue dye." },
+    "pastel-bright": { "$value": { "colorSpace": "oklch", "components": [0.41, 0.207, 263] } },
+    "violet": { "$value": { "colorSpace": "oklch", "components": [0.51, 0.239, 319] }, "$description": "The city's flower, in a full purple." },
+    "violet-bright": { "$value": { "colorSpace": "oklch", "components": [0.42, 0.2, 319] } },
+    "verdigris": { "$value": { "colorSpace": "oklch", "components": [0.43, 0.074, 214] }, "$description": "Weathered copper in the shade, more blue than green." },
+    "verdigris-bright": { "$value": { "colorSpace": "oklch", "components": [0.37, 0.06, 214] } }
+  },
+  "surface": {
+    "$description": "The other surfaces and the tints are mixed from these.",
+    "base": { "$value": "{color.evening-light}", "$description": "The background." },
+    "edge": { "$value": "{color.weathered-copper}", "$description": "Borders of floating parts." },
+    "overlay": { "$value": "{color.cloud-edge}", "$description": "Menus and dialogs." }
+  },
+  "text": {
+    "$description": "The other text colors are mixed from these.",
+    "strong": { "$value": "{color.vault-shade}", "$description": "Titles and the current item." },
+    "soft": { "$value": "{color.copper-in-shade}", "$description": "Labels and table headers." }
+  },
+  "ansi": {
+    "$description": "Normal hues stay between 5.2:1 and 7:1 on the page: under that they look thin on cream, over it they stop reading as colors. Red goes to 8.5:1, so its depth sets it apart from brick, and from green for color-blind readers of a diff.",
+    "red": { "$value": "{color.occitan-red}" },
+    "green": { "$value": "{color.plane-tree}" },
+    "yellow": { "$value": "{color.brick}" },
+    "blue": { "$value": "{color.pastel}" },
+    "magenta": { "$value": "{color.violet}" },
+    "cyan": { "$value": "{color.verdigris}" },
+    "brightRed": { "$value": "{color.occitan-red-bright}" },
+    "brightGreen": { "$value": "{color.plane-tree-bright}" },
+    "brightYellow": { "$value": "{color.brick-bright}" },
+    "brightBlue": { "$value": "{color.pastel-bright}" },
+    "brightMagenta": { "$value": "{color.violet-bright}" },
+    "brightCyan": { "$value": "{color.verdigris-bright}" }
+  },
+  "role": {
+    "accent": { "$value": "{ansi.cyan}", "$description": "Focus, the cursor and the current item." },
+    "second": { "$value": "{ansi.blue}", "$description": "Links." }
+  },
+  "syntax": {
+    "$description": "Functions, types and keywords are what you scan code for, so they take the most saturated hues.",
+    "keyword": { "$value": "{ansi.yellow}" },
+    "function": { "$value": "{ansi.blue}" },
+    "type": { "$value": "{ansi.magenta}" },
+    "string": { "$value": "{ansi.green}" },
+    "constant": { "$value": "{ansi.cyan}" }
+  },
+  "load": {
+    "$type": "color",
+    "$description": "Graph fills from idle to full: copper, sun, brick. Text hues are too heavy as solid areas.",
+    "low": { "$value": { "colorSpace": "oklch", "components": [0.63, 0.035, 145] } },
+    "mid": { "$value": { "colorSpace": "oklch", "components": [0.74, 0.11, 74] } },
+    "high": { "$value": { "colorSpace": "oklch", "components": [0.55, 0.13, 38] } }
+  }
+}

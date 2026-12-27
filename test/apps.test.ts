@@ -57,11 +57,19 @@ test("Claude Code plugin carries every theme", () => {
   for (const t of themes) assert.equal(parsed("claude-code", `plugin/themes/${t.id}.json`).name, t.name);
 });
 
-test("Obsidian snippet offers every theme, and defines each variable in each palette", () => {
+test("Obsidian snippet defines each variable in each palette, and has no menu without a choice", () => {
   const css = obsidianSnippet(themes);
   const used = new Set([...css.matchAll(/var\((--(?:st|color)-[\w-]+)\)/g)].map((m) => m[1]!));
   const palettes = css.split("\n}").filter((block) => block.includes("--st-base:"));
   assert.equal(palettes.length, themes.length);
   for (const block of palettes) for (const name of used) assert.ok(block.includes(`${name}:`), name);
-  for (const t of themes) assert.ok(css.includes(`value: themes-${t.appearance}-${t.family}`), t.name);
+  assert.doesNotMatch(css, /@settings/);
+});
+
+test("Obsidian snippet offers a menu once a mode has two themes", () => {
+  const first = themes.find((t) => t.appearance === "dark")!;
+  const css = obsidianSnippet([...themes, { ...first, id: "other", family: "other", name: "Other" }]);
+  assert.match(css, /id: themes-dark[\s\S]*default: themes-dark-toulouse[\s\S]*value: themes-dark-other/);
+  assert.doesNotMatch(css, /id: themes-light/);
+  assert.match(css, /body\.theme-dark\.theme-dark\.themes-dark-other \{/);
 });

@@ -1,6 +1,6 @@
 import { mix, type Hex } from "../color.ts";
 import { chrome, type Theme } from "../theme.ts";
-import { json, license, type App } from "./app.ts";
+import { DESCRIPTION, json, license, type App } from "./app.ts";
 
 const alpha = (hex: Hex, percent: number): string => `${hex}${Math.round(percent * 2.55).toString(16).padStart(2, "0")}`;
 const CLEAR = "#00000000";
@@ -202,7 +202,7 @@ const label = (t: Theme, themes: readonly Theme[]): string =>
   t.appearance === "dark" && themes.some((o) => o !== t && o.name.startsWith(t.name)) ? `${t.name} Dark` : t.name;
 
 export const vscodeManifest = (themes: readonly Theme[], version: string): string => json({
-  name: "themes", displayName: "Themes", description: "Color themes built from photos: Nordic Winter and Toulouse.",
+  name: "themes", displayName: "Themes", description: DESCRIPTION,
   version, publisher: "jeanbaptistem", license: "MIT", repository: { type: "git", url: "https://github.com/jeanbaptistem/themes" },
   engines: { vscode: "^1.90.0" }, categories: ["Themes"],
   contributes: {

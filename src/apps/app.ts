@@ -14,6 +14,8 @@ export interface App {
   readonly files: (themes: readonly Theme[], version: string) => readonly OutputFile[];
 }
 
+export const DESCRIPTION = "Color themes built from photos of Toulouse, dark and light.";
+
 /** For the bundles people install as a package. */
 export const license = (path = "LICENSE"): OutputFile => ({ path, content: readFileSync(join(import.meta.dirname, "../../LICENSE"), "utf8") });
 

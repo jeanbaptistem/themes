@@ -2,13 +2,10 @@
 
 Weathered copper in shade, sunlit brick and plane trees.
 
-The background is the shaded side of the dome of La Grave, a wooden frame covered in copper that has turned grey-green.
-Panels, borders, comments and labels are mixed from that background toward the copper in the sun. Keywords are the gold of
-brick at sunset, function names the blue of pastel and types the purple of the Toulouse violet. Those three are the most
-saturated colors, because they are what you scan code for.
+The background is the shaded side of the dome of La Grave, a wooden frame covered in copper that has turned grey-green. Panels, borders, comments and labels are mixed from that background toward the copper in the sun. Keywords are the gold of brick at sunset, function names the blue of pastel and types the purple of the Toulouse violet. Those three are the most saturated colors, because they are what you scan code for.
 
-The page is `index.html`, and the values for programs are in `tokens.json`. All three files are generated from
-`themes/toulouse/dark.toml`.
+The page is `index.html`, and the values for programs are in `theme.tokens.json`. All three files are generated from
+`themes/toulouse/dark.tokens.json`.
 
 ## Foundations
 
@@ -18,10 +15,10 @@ The colors taken from the photos, unchanged. Each one is a token.
 
 | Swatch | Hex | Token | Job |
 | --- | --- | --- | --- |
-| Copper in shade | `#191F25` | `surface.base` | Terminal background |
+| Copper in shade | `#191f25` | `surface.base` | Terminal background |
 | Weathered copper | `#778378` | `surface.edge` | Dialog borders, scrollbar thumb |
-| Copper in the sun | `#AEBCA7` | `text.soft` | Section labels, table headers |
-| Evening light | `#F7F0DB` | `text.strong` | Titles, current item, ANSI 15 |
+| Copper in the sun | `#aebca7` | `text.soft` | Section labels, table headers |
+| Evening light | `#f7f0db` | `text.strong` | Titles, current item, ANSI 15 |
 
 ### ANSI colors
 
@@ -44,7 +41,7 @@ Contrast is against `surface.base`.
 | 12 | `brightBlue` | `#95cafc` | 9.6 | Emphasis of blue |
 | 13 | `brightMagenta` | `#f0ade9` | 9.4 | Emphasis of magenta |
 | 14 | `brightCyan` | `#9de1d4` | 11.2 | Emphasis of cyan |
-| 15 | `brightWhite` | `#F7F0DB` | 14.6 | Titles, current item |
+| 15 | `brightWhite` | `#f7f0db` | 14.6 | Titles, current item |
 
 Bright slots are lighter versions of the same hue. Use them for emphasis inside a line that already uses the normal
 color, or for bold text. They never carry a different meaning.
@@ -56,7 +53,7 @@ Each surface is a mix in OKLab. Depth comes from these steps; there are no shado
 | Token | Hex | Recipe | Use |
 | --- | --- | --- | --- |
 | `sunken` | `#0f1317` | base with 22% black | Sidebar, inactive tabs, page behind panes |
-| `base` | `#191F25` | swatch | Terminal background, active tab |
+| `base` | `#191f25` | swatch | Terminal background, active tab |
 | `raised` | `#252c30` | base with 14% edge | Input, status bar, card, progress track |
 | `overlay` | `#31393b` | base with 28% edge | Dialog, menu, tooltip |
 | `line` | `#454e4d` | base with 50% edge | Borders and rules at rest |
@@ -79,10 +76,10 @@ A tint is base with 15% of a hue. It is the background of a notice, a diff row o
 
 | Token | Hex | On base | On raised | Use |
 | --- | --- | --- | --- | --- |
-| `strong` | `#F7F0DB` | 14.6 | 12.4 | Titles, current item, typed input |
+| `strong` | `#f7f0db` | 14.6 | 12.4 | Titles, current item, typed input |
 | `body` | `#ded8c7` | 11.7 | 10.0 | Default foreground |
 | `muted` | `#b2afa3` | 7.6 | 6.4 | Tool output, secondary columns, operators |
-| `soft` | `#AEBCA7` | 8.3 | 7.1 | Section labels, table headers; colored, and about as bright as `muted` |
+| `soft` | `#aebca7` | 8.3 | 7.1 | Section labels, table headers; colored, and about as bright as `muted` |
 | `faint` | `#8f9b8c` | 5.7 | 4.9 | Comments, placeholders, disabled items; on `overlay` use `muted` |
 
 ### Graph fills

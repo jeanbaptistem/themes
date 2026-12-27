@@ -42,7 +42,6 @@ export function design(t: Theme): string {
   const on = (hex: Hex, ground: Hex = t.surface.base): string => contrast(hex, ground).toFixed(1);
   const hueName = (h: Hue): string => `${t.hues[h].name} (${h})`;
   const recipe = recipes[t.appearance];
-  const round = t.shape === "round";
   const mixed = (name: keyof typeof recipe): string => {
     const [toward, percent] = recipe[name];
     return percent === 100 ? "swatch" : `base with ${percent}% ${toward === "accent" ? t.accent : toward}`;
@@ -60,8 +59,8 @@ ${t.tagline}
 
 ${t.about}
 
-The page is \`index.html\`, and the values for programs are in \`tokens.json\`. All three files are generated from
-\`themes/${t.family}/${t.appearance}.toml\`.
+The page is \`index.html\`, and the values for programs are in \`theme.tokens.json\`. All three files are generated from
+\`themes/${t.family}/${t.appearance}.tokens.json\`.
 
 ## Foundations
 
@@ -152,14 +151,14 @@ ${table(["Role", "Color", "Hex"], [
 - **Bold.** Titles, the current branch or path, and the mode name in a status bar.
 - **Grid.** The unit is one cell. Pad 1 cell left and right inside a filled part, and 2 inside a dialog.
 - **Gaps.** One blank line separates groups. Two items in a row are 2 cells apart.
-- **Borders.** Single light lines (\`${round ? "─ │ ╭ ╮ ╰ ╯" : "─ │ ┌ ┐ └ ┘"}\`). A part with a fill needs no border, except inputs and dialogs.
+- **Borders.** Single light lines (\`─ │ ╭ ╮ ╰ ╯\`). A part with a fill needs no border, except inputs and dialogs.
 - **Numbers.** Align right and keep the unit in the cell.
 
-${round ? shapes : ""}## Components
+${shapes}## Components
 
 ${table(["Part", "Rest", "Current or focused", "Error"], [
   ["Prompt input", "`raised` fill, `line` border, `faint` placeholder", "accent border and cursor, `strong` text", "`red` border, message at the right in `red`"],
-  ["List row", "`body` on `base`, details in `faint`", round ? "`selection` fill, `strong` text, `●` in the accent; other rows get `○`" : "`selection` fill, `strong` text, accent bar in the first cell", "`red` sign before the name"],
+  ["List row", "`body` on `base`, details in `faint`", "`selection` fill, `strong` text, `●` in the accent; other rows get `○`", "`red` sign before the name"],
   ["Tab", "`muted` on `sunken`", "`strong` on `base`, accent rule above", "`yellow` `~` when modified"],
   ["Status bar", "`muted` on ANSI 0", "mode name in ANSI 0 on the accent", "mode block turns `red`"],
   ["Badge", "hue on its own tint", "ANSI 0 on the hue", "red badge"],

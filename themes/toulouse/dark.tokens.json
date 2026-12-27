@@ -1,0 +1,67 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Weathered copper in shade, sunlit brick and plane trees.",
+  "color": {
+    "$type": "color",
+    "$description": "The background is the shaded side of the dome of La Grave, a wooden frame covered in copper that has turned grey-green. Panels, borders, comments and labels are mixed from that background toward the copper in the sun. Keywords are the gold of brick at sunset, function names the blue of pastel and types the purple of the Toulouse violet. Those three are the most saturated colors, because they are what you scan code for.",
+    "evening-light": { "$value": { "colorSpace": "oklch", "components": [0.955, 0.0287, 91.6] } },
+    "copper-in-the-sun": { "$value": { "colorSpace": "oklch", "components": [0.7784, 0.0331, 135] } },
+    "weathered-copper": { "$value": { "colorSpace": "oklch", "components": [0.5967, 0.0217, 147.7] } },
+    "copper-in-shade": { "$value": { "colorSpace": "oklch", "components": [0.2359, 0.0146, 248.4] } },
+    "brick": { "$value": { "colorSpace": "oklch", "components": [0.745, 0.155, 30] }, "$description": "Fired clay in full light, closer to coral than to red." },
+    "brick-bright": { "$value": { "colorSpace": "oklch", "components": [0.82, 0.1, 30] } },
+    "plane-tree": { "$value": { "colorSpace": "oklch", "components": [0.7, 0.139, 118] }, "$description": "Leaves with the sun on them, a green that leans yellow." },
+    "plane-tree-bright": { "$value": { "colorSpace": "oklch", "components": [0.81, 0.13, 121] } },
+    "low-sun": { "$value": { "colorSpace": "oklch", "components": [0.82, 0.164, 78] }, "$description": "The gold that brick takes on in the last light of the day." },
+    "low-sun-bright": { "$value": { "colorSpace": "oklch", "components": [0.905, 0.08, 80] } },
+    "pastel": { "$value": { "colorSpace": "oklch", "components": [0.71, 0.158, 248] }, "$description": "The clear blue of a sky, under the name of the city's blue dye." },
+    "pastel-bright": { "$value": { "colorSpace": "oklch", "components": [0.82, 0.09, 248] } },
+    "violet": { "$value": { "colorSpace": "oklch", "components": [0.735, 0.179, 330] }, "$description": "The city's flower, in a purple that leans pink." },
+    "violet-bright": { "$value": { "colorSpace": "oklch", "components": [0.83, 0.11, 330] } },
+    "verdigris": { "$value": { "colorSpace": "oklch", "components": [0.73, 0.099, 182] }, "$description": "Weathered copper, halfway between green and blue." },
+    "verdigris-bright": { "$value": { "colorSpace": "oklch", "components": [0.86, 0.07, 182] } }
+  },
+  "surface": {
+    "$description": "The other surfaces and the tints are mixed from these.",
+    "base": { "$value": "{color.copper-in-shade}", "$description": "The background." },
+    "edge": { "$value": "{color.weathered-copper}", "$description": "Borders of floating parts." }
+  },
+  "text": {
+    "$description": "The other text colors are mixed from these.",
+    "strong": { "$value": "{color.evening-light}", "$description": "Titles and the current item." },
+    "soft": { "$value": "{color.copper-in-the-sun}", "$description": "Labels and table headers." }
+  },
+  "ansi": {
+    "red": { "$value": "{color.brick}" },
+    "green": { "$value": "{color.plane-tree}" },
+    "yellow": { "$value": "{color.low-sun}" },
+    "blue": { "$value": "{color.pastel}" },
+    "magenta": { "$value": "{color.violet}" },
+    "cyan": { "$value": "{color.verdigris}" },
+    "brightRed": { "$value": "{color.brick-bright}" },
+    "brightGreen": { "$value": "{color.plane-tree-bright}" },
+    "brightYellow": { "$value": "{color.low-sun-bright}" },
+    "brightBlue": { "$value": "{color.pastel-bright}" },
+    "brightMagenta": { "$value": "{color.violet-bright}" },
+    "brightCyan": { "$value": "{color.verdigris-bright}" }
+  },
+  "role": {
+    "accent": { "$value": "{ansi.cyan}", "$description": "Focus, the cursor and the current item." },
+    "second": { "$value": "{ansi.blue}", "$description": "Links." }
+  },
+  "syntax": {
+    "$description": "Functions, types and keywords are what you scan code for, so they take the most saturated hues. Copper is too quiet for them.",
+    "keyword": { "$value": "{ansi.yellow}" },
+    "function": { "$value": "{ansi.blue}" },
+    "type": { "$value": "{ansi.magenta}" },
+    "string": { "$value": "{ansi.green}" },
+    "constant": { "$value": "{ansi.cyan}" }
+  },
+  "load": {
+    "$type": "color",
+    "$description": "Graph fills from idle to full: copper, sun, brick. Text hues are too heavy as solid areas.",
+    "low": { "$value": { "colorSpace": "oklch", "components": [0.56, 0.035, 142] } },
+    "mid": { "$value": { "colorSpace": "oklch", "components": [0.76, 0.1, 78] } },
+    "high": { "$value": { "colorSpace": "oklch", "components": [0.6, 0.14, 36] } }
+  }
+}

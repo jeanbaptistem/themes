@@ -1,16 +1,16 @@
 # Themes
 
-Color themes that each start from a photo. One config file per theme is turned into files for VS Code, Obsidian,
+Color themes built from photos. One file of [design tokens](https://www.designtokens.org/) per theme is turned into files for VS Code, Obsidian,
 Claude Code, pi, Ghostty, Rex and btop.
 
 [Example pages](https://jeanbaptistem.github.io/themes/) show each theme in a terminal, in code and in common
 interface parts.
 
-| Toulouse | Toulouse Light | Nordic Winter |
-|---|---|---|
-| [![Toulouse](examples/toulouse/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/) | [![Toulouse Light](examples/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse-light/) | [![Nordic Winter](examples/nordic-winter/preview.svg)](https://jeanbaptistem.github.io/themes/nordic-winter/) |
+| Toulouse | Toulouse Light |
+|---|---|
+| [![Toulouse](examples/toulouse/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse/) | [![Toulouse Light](examples/toulouse-light/preview.svg)](https://jeanbaptistem.github.io/themes/toulouse-light/) |
 
-Function names, types and keywords are what you scan code for, so Toulouse gives them its most saturated colors, and
+Function names, types and keywords are what you scan code for, so they get the most saturated colors, and
 strings, constants and comments stay quieter. Every theme is tested for contrast, and for colors that color-blind readers
 could confuse.
 
@@ -21,13 +21,13 @@ Download the file for your app from the [latest release](https://github.com/jean
 | App | File | How |
 |---|---|---|
 | VS Code | `themes.vsix` | Extensions view, `...` menu, "Install from VSIX", then pick a color theme. |
-| Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. You get Toulouse in dark and light mode; the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin adds a menu to pick another theme. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
+| Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. It follows Obsidian's dark and light mode. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
 | Claude Code | `themes-claude-code.zip` | Unzip, then `claude plugin marketplace add ./themes-claude-code` and `claude plugin install themes@themes`. Pick the theme with `/theme`. |
 | pi | `themes-pi.zip` | Unzip, then `pi install ./themes-pi`. Pick the theme with `/settings`. |
 | Ghostty | `themes-ghostty.zip` | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
 | Rex on macOS | `themes-ghostty.zip` | Unzip, then import a file in the app. |
-| Rex on Windows | `toulouse.ini`, `toulouse_light.ini`, `nordic_winter.ini` | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
-| btop | `toulouse.theme`, `toulouse-light.theme`, `nordic-winter.theme` | Copy to `~/.config/btop/themes/`. |
+| Rex on Windows | `toulouse.ini`, `toulouse_light.ini` | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
+| btop | `toulouse.theme`, `toulouse-light.theme` | Copy to `~/.config/btop/themes/`. |
 
 Claude Code and pi read the themes from the unzipped folder, so put it somewhere you will keep it.
 
@@ -47,14 +47,20 @@ npm run try -- toulouse                           # recolors the current termina
 
 ## Change or add a theme
 
-Each folder in `themes/` is a theme, with `dark.toml`, `light.toml` or both. A file holds what is chosen by hand: four or
-five swatches, six hues, and which hue each kind of code takes. Every surface, text color and tint is mixed from those in
-`src/theme.ts`.
+Each folder in `themes/` is a theme, with `dark.tokens.json`, `light.tokens.json` or both. The files use the
+[Design Tokens format](https://www.designtokens.org/tr/2025.10/format/) of the W3C community group, version 2025.10:
+
+- `color` names each color after what it is, in OKLCH: `brick`, `pastel`, `copper-in-shade`.
+- `surface`, `text`, `ansi`, `role` and `syntax` say where a color is used, by reference: `{color.brick}`, `{ansi.blue}`.
+- `load` holds the three fills of a graph.
+
+They hold only what is chosen by hand. `src/theme.ts` mixes every other surface, text color and tint from those, and the
+result is in `examples/<theme>/theme.tokens.json`, in the same format, for any tool that reads design tokens.
 
 1. Copy a folder in `themes/` and edit the files. `uv run tools/measure.py photo.jpg` lists the hues of a photo.
 2. Run `npm run check`. It fails when a color is too faint to read, or when two colors that sit next to each other look too
    similar.
-3. Run `npm run build`. It also writes `examples/<theme>/`, with a preview, a table of values and a design guide.
+3. Run `npm run build`. It also writes `examples/<theme>/`, with a preview, the computed tokens and a design guide.
 
 A new app is one module in `src/apps/`, listed in `src/apps/index.ts`.
 

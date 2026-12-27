@@ -1,0 +1,462 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Toulouse Light. Foraine brick and weathered copper under an evening sky.",
+  "surface": {
+    "$type": "color",
+    "sunken": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8745,
+          0.8627,
+          0.7843
+        ],
+        "hex": "#dfdcc8"
+      }
+    },
+    "base": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.9412,
+          0.8588
+        ],
+        "hex": "#f7f0db"
+      }
+    },
+    "raised": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.9686,
+          0.9059
+        ],
+        "hex": "#fbf7e7"
+      }
+    },
+    "overlay": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          0.9529
+        ],
+        "hex": "#fffff3"
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6863,
+          0.702,
+          0.6392
+        ],
+        "hex": "#afb3a3"
+      }
+    },
+    "selection": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8078,
+          0.8314,
+          0.7765
+        ],
+        "hex": "#ced4c6"
+      }
+    },
+    "edge": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4667,
+          0.5137,
+          0.4706
+        ],
+        "hex": "#778378"
+      }
+    },
+    "match": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.902,
+          0.7765,
+          0.5922
+        ],
+        "hex": "#e6c697"
+      }
+    }
+  },
+  "text": {
+    "$type": "color",
+    "strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.0667,
+          0.0392
+        ],
+        "hex": "#1b110a"
+      }
+    },
+    "body": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.149,
+          0.1098,
+          0.0784
+        ],
+        "hex": "#261c14"
+      }
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2863,
+          0.2431,
+          0.2039
+        ],
+        "hex": "#493e34"
+      }
+    },
+    "faint": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3725,
+          0.4039,
+          0.3804
+        ],
+        "hex": "#5f6761"
+      }
+    },
+    "soft": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2863,
+          0.3255,
+          0.3098
+        ],
+        "hex": "#49534f"
+      }
+    }
+  },
+  "ansi": {
+    "$type": "color",
+    "black": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.9686,
+          0.9059
+        ],
+        "hex": "#fbf7e7"
+      }
+    },
+    "red": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5608,
+          0,
+          0.0902
+        ],
+        "hex": "#8f0017"
+      }
+    },
+    "green": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1451,
+          0.4431,
+          0.1608
+        ],
+        "hex": "#257129"
+      }
+    },
+    "yellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6706,
+          0.2627,
+          0
+        ],
+        "hex": "#ab4300"
+      }
+    },
+    "blue": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0157,
+          0.2941,
+          0.9137
+        ],
+        "hex": "#044be9"
+      }
+    },
+    "magenta": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6118,
+          0.0549,
+          0.7255
+        ],
+        "hex": "#9c0eb9"
+      }
+    },
+    "cyan": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0196,
+          0.3529,
+          0.4078
+        ],
+        "hex": "#055a68"
+      }
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2078,
+          0.1686,
+          0.1333
+        ],
+        "hex": "#352b22"
+      }
+    },
+    "brightBlack": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3725,
+          0.4039,
+          0.3804
+        ],
+        "hex": "#5f6761"
+      }
+    },
+    "brightRed": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4353,
+          0.0196,
+          0.0706
+        ],
+        "hex": "#6f0512"
+      }
+    },
+    "brightGreen": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0745,
+          0.3216,
+          0.0902
+        ],
+        "hex": "#135217"
+      }
+    },
+    "brightYellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4863,
+          0.1843,
+          0.0078
+        ],
+        "hex": "#7c2f02"
+      }
+    },
+    "brightBlue": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0.2157,
+          0.7216
+        ],
+        "hex": "#0037b8"
+      }
+    },
+    "brightMagenta": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4706,
+          0.0157,
+          0.5608
+        ],
+        "hex": "#78048f"
+      }
+    },
+    "brightCyan": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0471,
+          0.2824,
+          0.3255
+        ],
+        "hex": "#0c4853"
+      }
+    },
+    "brightWhite": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.0667,
+          0.0392
+        ],
+        "hex": "#1b110a"
+      }
+    }
+  },
+  "tint": {
+    "$type": "color",
+    "red": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.8902,
+          0.8431
+        ],
+        "hex": "#f5e3d7"
+      }
+    },
+    "green": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.898,
+          0.9294,
+          0.8549
+        ],
+        "hex": "#e5edda"
+      }
+    },
+    "yellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9529,
+          0.8863,
+          0.7725
+        ],
+        "hex": "#f3e2c5"
+      }
+    },
+    "blue": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8824,
+          0.9255,
+          0.9608
+        ],
+        "hex": "#e1ecf5"
+      }
+    },
+    "magenta": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.902,
+          0.9333
+        ],
+        "hex": "#f4e6ee"
+      }
+    },
+    "cyan": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8863,
+          0.9176,
+          0.8863
+        ],
+        "hex": "#e2eae2"
+      }
+    }
+  },
+  "load": {
+    "$type": "color",
+    "low": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4863,
+          0.5608,
+          0.4863
+        ],
+        "hex": "#7c8f7c"
+      }
+    },
+    "mid": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.6275,
+          0.3412
+        ],
+        "hex": "#d4a057"
+      }
+    },
+    "high": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6863,
+          0.3216,
+          0.2039
+        ],
+        "hex": "#af5234"
+      }
+    }
+  },
+  "role": {
+    "accent": {
+      "$value": "{ansi.cyan}"
+    },
+    "second": {
+      "$value": "{ansi.blue}"
+    }
+  },
+  "syntax": {
+    "keyword": {
+      "$value": "{ansi.yellow}"
+    },
+    "function": {
+      "$value": "{ansi.blue}"
+    },
+    "type": {
+      "$value": "{ansi.magenta}"
+    },
+    "string": {
+      "$value": "{ansi.green}"
+    },
+    "constant": {
+      "$value": "{ansi.cyan}"
+    }
+  }
+}

@@ -2,14 +2,10 @@
 
 Foraine brick and weathered copper under an evening sky.
 
-The page is the evening sky seen from under the Pont Neuf, and the text is the shade beneath its arch. Keywords are the
-orange-red of foraine brick, function names the blue of pastel and types the purple of the Toulouse violet. Those three
-are the most saturated colors, because they are what you scan code for. Borders, comments and labels use the grey-green
-copper that covers the dome of La Grave. ANSI 0 is a pale panel and 15 the darkest text, so an app that prints "white"
-text stays readable, and one that prints "black" text on the page does not.
+The page is the evening sky seen from under the Pont Neuf, and the text is the shade beneath its arch. Keywords are the orange-red of foraine brick, function names the blue of pastel and types the purple of the Toulouse violet. Those three are the most saturated colors, because they are what you scan code for. Borders, comments and labels use the grey-green copper that covers the dome of La Grave. ANSI 0 is a pale panel and 15 the darkest text, so an app that prints "white" text stays readable, and one that prints "black" text on the page does not.
 
-The page is `index.html`, and the values for programs are in `tokens.json`. All three files are generated from
-`themes/toulouse/light.toml`.
+The page is `index.html`, and the values for programs are in `theme.tokens.json`. All three files are generated from
+`themes/toulouse/light.tokens.json`.
 
 ## Foundations
 
@@ -19,11 +15,11 @@ The colors taken from the photos, unchanged. Each one is a token.
 
 | Swatch | Hex | Token | Job |
 | --- | --- | --- | --- |
-| Evening light | `#F7F0DB` | `surface.base` | Terminal background |
-| Cloud edge | `#FFFFF3` | `surface.overlay` | Menus, dialogs |
+| Evening light | `#f7f0db` | `surface.base` | Terminal background |
+| Cloud edge | `#fffff3` | `surface.overlay` | Menus, dialogs |
 | Weathered copper | `#778378` | `surface.edge` | Dialog borders, scrollbar thumb |
-| Copper in shade | `#49534F` | `text.soft` | Section labels, table headers |
-| Vault shade | `#1B110A` | `text.strong` | Titles, current item, ANSI 15 |
+| Copper in shade | `#49534f` | `text.soft` | Section labels, table headers |
+| Vault shade | `#1b110a` | `text.strong` | Titles, current item, ANSI 15 |
 
 ### ANSI colors
 
@@ -46,7 +42,7 @@ Contrast is against `surface.base`.
 | 12 | `brightBlue` | `#0037b8` | 8.2 | Emphasis of blue |
 | 13 | `brightMagenta` | `#78048f` | 8.3 | Emphasis of magenta |
 | 14 | `brightCyan` | `#0c4853` | 8.9 | Emphasis of cyan |
-| 15 | `brightWhite` | `#1B110A` | 16.3 | Titles, current item |
+| 15 | `brightWhite` | `#1b110a` | 16.3 | Titles, current item |
 
 Bright slots are deeper versions of the same hue. Use them for emphasis inside a line that already uses the normal
 color, or for bold text. They never carry a different meaning.
@@ -58,7 +54,7 @@ Each surface is a mix in OKLab. Depth comes from these steps; there are no shado
 | Token | Hex | Recipe | Use |
 | --- | --- | --- | --- |
 | `sunken` | `#dfdcc8` | base with 18% edge | Sidebar, inactive tabs, page behind panes |
-| `base` | `#F7F0DB` | swatch | Terminal background, active tab |
+| `base` | `#f7f0db` | swatch | Terminal background, active tab |
 | `raised` | `#fbf7e7` | base with 50% top | Input, status bar, card, progress track |
 | `overlay` | `#fffff3` | swatch | Dialog, menu, tooltip |
 | `line` | `#afb3a3` | base with 55% edge | Borders and rules at rest |
@@ -81,10 +77,10 @@ A tint is overlay with 12% of a hue. It is the background of a notice, a diff ro
 
 | Token | Hex | On base | On raised | Use |
 | --- | --- | --- | --- | --- |
-| `strong` | `#1B110A` | 16.3 | 17.3 | Titles, current item, typed input |
+| `strong` | `#1b110a` | 16.3 | 17.3 | Titles, current item, typed input |
 | `body` | `#261c14` | 14.7 | 15.5 | Default foreground |
 | `muted` | `#493e34` | 9.1 | 9.7 | Tool output, secondary columns, operators |
-| `soft` | `#49534F` | 7.0 | 7.4 | Section labels, table headers; colored, and about as bright as `muted` |
+| `soft` | `#49534f` | 7.0 | 7.4 | Section labels, table headers; colored, and about as bright as `muted` |
 | `faint` | `#5f6761` | 5.1 | 5.4 | Comments, placeholders, disabled items; on `overlay` use `muted` |
 
 ### Graph fills
