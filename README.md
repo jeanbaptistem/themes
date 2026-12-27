@@ -24,10 +24,12 @@ Download the file for your app from the [latest release](https://github.com/jean
 | Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `scene-themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. You get Toulouse in dark and light mode; the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin adds a menu to pick another theme. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
 | Claude Code | `scene-themes-claude-code.zip` | Unzip, then `claude plugin marketplace add ./scene-themes-claude-code` and `claude plugin install scene-themes@scene-themes`. Pick the theme with `/theme`. |
 | pi | `scene-themes-pi.zip` | Unzip, then `pi install ./scene-themes-pi`. Pick the theme with `/settings`. |
-| Ghostty | `scene-themes-ghostty.zip` | Unzip into `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
+| Ghostty | `scene-themes-ghostty.zip` | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
 | Rex on macOS | `scene-themes-ghostty.zip` | Unzip, then import a file in the app. |
 | Rex on Windows | `toulouse.ini`, `toulouse_light.ini`, `nordic_winter.ini` | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
 | btop | `toulouse.theme`, `toulouse-light.theme`, `nordic-winter.theme` | Copy to `~/.config/btop/themes/`. |
+
+Claude Code and pi read the themes from the unzipped folder, so put it somewhere you will keep it.
 
 Claude Code draws code blocks with the 16 colors of the terminal, so install the terminal theme too.
 
