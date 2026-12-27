@@ -192,7 +192,7 @@ function semanticTokenColors(t: Theme): Record<string, Hex> {
   ]);
 }
 
-export const vscodeTheme = (t: Theme): string => json({
+const vscodeTheme = (t: Theme): string => json({
   $schema: "vscode://schemas/color-theme", name: t.name, type: t.appearance, semanticHighlighting: true,
   colors: workbench(t), tokenColors: tokenColors(t), semanticTokenColors: semanticTokenColors(t),
 });
@@ -201,7 +201,7 @@ export const vscodeTheme = (t: Theme): string => json({
 const label = (t: Theme, themes: readonly Theme[]): string =>
   t.appearance === "dark" && themes.some((o) => o !== t && o.name.startsWith(t.name)) ? `${t.name} Dark` : t.name;
 
-export const vscodeManifest = (themes: readonly Theme[], version: string): string => json({
+const vscodeManifest = (themes: readonly Theme[], version: string): string => json({
   name: "themes", displayName: "Themes", description: DESCRIPTION,
   version, publisher: "jeanbaptistem", license: "MIT", repository: { type: "git", url: "https://github.com/jeanbaptistem/themes" },
   engines: { vscode: "^1.90.0" }, categories: ["Themes"],

@@ -56,7 +56,7 @@ export function page(variants: readonly Theme[], { css: ownCss, picture, caption
   const header = `<header class="opening"><div>${picture}${caption}</div>
 <div><h1>${dark.name}</h1><p class="tagline">${per(variants, (t) => t.tagline)}</p>${palette(variants)}
 <p class="apps">Built from photos, for VS Code, Claude Code, pi, Obsidian, Ghostty and more.</p></div></header>`;
-  return `<style>${baseCss(dark)}${githubCss}${ownCss}${paletteCss}${css}\n${each(variants, scope)}</style>
+  return `<style>${baseCss}${githubCss}${ownCss}${paletteCss}${css}\n${each(variants, scope)}</style>
 <div class="top"><a href="../">Themes</a>${toggle(dark)}${github}</div>
 <script>${script}</script>
 ${main(variants, header)}`;

@@ -1,6 +1,5 @@
 import { asset, copy, each, matrix, pairs, per, ratio, screens, slotName, type Look } from "./parts.ts";
-import { pastel } from "./specimens.ts";
-import { roundComponents, roundCss } from "./toulouse-parts.ts";
+import { componentCss, components } from "./components.ts";
 import { toggle, toggleCss } from "./toulouse-toggle.ts";
 import type { Hex } from "../color.ts";
 import { hues, type Slot, type Theme } from "../theme.ts";
@@ -32,7 +31,7 @@ h3{font:600 1.35rem/1.2 Display,sans-serif;color:var(--t-strong);letter-spacing:
 .caption{font-size:.9rem;line-height:1.5;color:var(--t-muted);max-width:60ch;margin-top:1rem}
 .named{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 2.6rem}.named dt{font:700 1.7rem/1.1 Display,sans-serif;letter-spacing:-.02em;margin-bottom:.5rem}.named dd{line-height:1.5}
 .parts{display:grid;grid-template-columns:1fr 1fr;gap:3.4rem 2.6rem}.parts .demo{min-height:9.4rem;margin:.9rem 0}.parts>div{display:flex;flex-direction:column;min-width:0}.parts .demo{flex:1}.parts>div>p{font-size:.92rem;line-height:1.5;color:var(--t-muted)}
-${roundCss}
+${componentCss}
 a{color:var(--accent);text-decoration:none}.credits{font-size:.9rem;color:var(--t-muted)}
 @media(max-width:820px){main{padding-inline:1.2rem}h1{font-size:3.6rem}.dome,.parts,.named{grid-template-columns:1fr}.arcade{grid-template-columns:repeat(4,1fr);row-gap:2.4rem}.copper{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){h2{font-size:2.8rem}.arcade{grid-template-columns:1fr 1fr}}`;
@@ -67,14 +66,14 @@ function main(v: readonly Theme[], header: string): string {
 ${header}
 <section><h2>Sixteen colors</h2><p>Each arch is a normal color, and the reflection under it is the bright one. ${copy.palette}</p>
 <div class="arcade">${each(pairs, ([normal, bright], n) => `<div>${slot("arch", normal, `<b>${n}</b><span>${hex(normal)}<br>${per(v, (t) => ratio(t.ansi[normal], t.surface.base))}</span>`)}${slot("water", bright, `<span>${hex(bright)}</span><b>${n + 8}</b>`)}<p>${per(v, (t) => slotName(t, normal))}<span>${normal}</span></p></div>`)}</div></section>
-<section><h2>In the terminal</h2>${each(screens(v, pastel), (s) => `<div class="shot"><h3>${s.title}</h3><p>${s.note}</p>${s.html}</div>`)}</section>
+<section><h2>In the terminal</h2>${each(screens(v), (s) => `<div class="shot"><h3>${s.title}</h3><p>${s.note}</p>${s.html}</div>`)}</section>
 <section><h2>Weathered copper</h2><p>The dome of La Grave is a wooden frame covered in copper, and the metal has turned grey-green. ${per(v, copperUse)}</p>
 <div class="dome"><img src="${asset("toulouse-dome.jpeg")}" alt="The dome of La Grave">${dome(copper.map(([, variable]) => variable))}</div>
 <ul class="copper">${each(copper, ([name, variable, value, use]) => `<li><i style="background:var(${variable})"></i><b>${name}</b> <span class="mono">${per(v, value)}</span><br>${use}</li>`)}</ul></section>
 <section><h2>Brick, pastel and violets</h2><p>Six hues, each named after something in Toulouse.</p>
 <dl class="named">${each(hues, (h) => `<div><dt class="${h}">${per(v, (t) => t.hues[h].name)}</dt><dd>${per(v, (t) => t.hues[h].note ?? "")}</dd></div>`)}</dl></section>
 <section><h2>Text on surfaces</h2><p>${copy.matrix}</p>${matrix(v)}</section>
-<section><h2>Examples</h2><p>Common interface parts, all with the same round corners.</p><div class="parts round">${each(roundComponents(pastel), (c) => `<div><h3>${c.name}</h3><div class="demo">${c.demo}</div><p>${c.spec}</p></div>`)}</div></section>
+<section><h2>Examples</h2><p>Common interface parts, all with the same round corners.</p><div class="parts">${each(components(), (c) => `<div><h3>${c.name}</h3><div class="demo">${c.demo}</div><p>${c.spec}</p></div>`)}</div></section>
 <section class="credits"><p>${credits}</p></section>
 </main>`;
 }

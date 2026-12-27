@@ -44,7 +44,6 @@ npm install
 npm run build                                     # every app and theme in dist/<app>/, the website in dist/site/
 npm run build -- --app obsidian                   # one app
 npm run build -- --app vscode --theme toulouse    # one app, one theme
-npm run try -- toulouse                           # recolors the current terminal pane, Enter restores it
 ```
 
 ## Change or add a theme

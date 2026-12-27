@@ -50,7 +50,7 @@ export const tokensSchema = z.strictObject({
 export type Tokens = z.infer<typeof tokensSchema>;
 
 export type Appearance = "dark" | "light";
-export interface Swatch { readonly name: string; readonly hex: Hex }
+interface Swatch { readonly name: string; readonly hex: Hex }
 
 export interface Theme {
   /** "toulouse" for the dark variant, "toulouse-light" for the light one. */

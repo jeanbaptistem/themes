@@ -16,7 +16,6 @@
     "build": "node src/build.ts",
     "check": "tsc && node --test",
     "release": "npm run build && node src/release.ts",
-    "try": "node src/try.ts",
     "preversion": "npm run check"
   },
   "devDependencies": {

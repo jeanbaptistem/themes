@@ -1,24 +1,34 @@
 import { hues, type Hue } from "../theme.ts";
-import { each, paint, type Component } from "./parts.ts";
-import type { Specimens } from "./specimens.ts";
+import { each, paint } from "./parts.ts";
+import { pastel } from "./specimens.ts";
 
 /** One radius for everything that stands on the page, and a smaller one for what sits inside it. No other value. */
-export const roundCss = `
+export const componentCss = `
 :root{--r:.6rem;--r-in:.35rem}
+.demo{display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+.right{margin-left:auto;text-align:right}
 .dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--s-edge)}.dot.full{box-shadow:none;background:currentColor}
-.round .input{border-radius:var(--r);padding:.45rem .9rem}
-.round .list li,.menu li{border:0;border-radius:var(--r-in);padding:.3rem .7rem;display:flex;justify-content:flex-start;align-items:center;gap:.8rem}.round .list li span:last-child,.menu li span:last-child{margin-left:auto}.round .list .on .dot{color:var(--accent)}
+.input{display:flex;justify-content:space-between;background:var(--s-raised);border:1px solid var(--s-line);border-radius:var(--r);padding:.45rem .9rem;color:var(--t-faint)}
+.input.focus{border-color:var(--accent);color:var(--t-strong);justify-content:flex-start}.input.focus i{width:1ch;margin-left:1px;background:var(--accent)}
+.input.error{border-color:var(--a-red);color:var(--t-strong)}
+.list,.menu{list-style:none}.menu{background:var(--s-overlay);border:1px solid var(--s-edge);border-radius:var(--r);padding:.25rem}
+:is(.list,.menu) li{display:flex;align-items:center;gap:.8rem;padding:.3rem .7rem;border-radius:var(--r-in)}:is(.list,.menu) li span:last-child{margin-left:auto}
+:is(.list,.menu) .on{background:var(--s-selection);color:var(--t-strong)}.list .on .dot{color:var(--accent)}.menu hr{border:0;border-top:1px solid var(--s-line);margin:.25rem .7rem}
 .tabrow{display:flex;overflow-x:auto;gap:.25rem;background:var(--s-sunken);border-radius:var(--r);padding:.25rem}.tabrow span{flex:1;text-align:center;border-radius:var(--r-in);color:var(--t-muted);padding:.35rem .3rem;white-space:nowrap}.tabrow .on{background:var(--accent);color:var(--a-black);font-weight:600}
-.round .status{overflow-x:auto;white-space:nowrap;border-radius:var(--r);padding:.25rem .9rem .25rem .25rem;align-items:center}.round .status b{border-radius:var(--r-in);padding:.1rem 1.2ch}
-.menu{list-style:none;background:var(--s-overlay);border:1px solid var(--s-edge);border-radius:var(--r);padding:.25rem}.menu .on{background:var(--s-selection);color:var(--t-strong)}.menu hr{border:0;border-top:1px solid var(--s-line);margin:.25rem .7rem}
-.round .bar i{height:.8rem;border-radius:var(--r-in);background:var(--s-line);overflow:hidden}
-.round .dialog{border-radius:var(--r);padding:1rem 1.1rem}.round .btn{border-radius:var(--r-in);padding:.25rem 1.6ch;margin-right:.5rem}.round .btn.quiet{box-shadow:inset 0 0 0 1px var(--a-red)}
-.round .badges span{border-radius:var(--r-in);padding:.1rem .7ch}.round .badges{gap:.35rem}
-.round .notice{border-radius:var(--r);padding:.4rem .9rem}
-.round .data .dot{margin-right:.7rem}.round .data .hot{background:var(--tint-red);color:var(--a-red);border-radius:var(--r-in);padding:.1rem .7ch;margin-right:-.7ch}
-.round mark{border-radius:var(--r-in);padding:.05rem .4ch;margin:0 -.1ch}`;
+.status{display:flex;align-items:center;gap:2ch;overflow-x:auto;white-space:nowrap;background:var(--a-black);border-radius:var(--r);padding:.25rem .9rem .25rem .25rem}.status b{background:var(--accent);color:var(--a-black);border-radius:var(--r-in);padding:.1rem 1.2ch;font-weight:600}
+.bar{display:grid;grid-template-columns:9ch 1fr 5ch;align-items:center;gap:1ch}.bar i{height:.8rem;border-radius:var(--r-in);background:var(--s-line);overflow:hidden}.bar b{display:block;height:100%}
+.dialog{background:var(--s-overlay);border:1px solid var(--s-edge);border-radius:var(--r);padding:1rem 1.1rem}.dialog p+p+p{margin-top:.8rem}
+.btn{display:inline-block;padding:.25rem 1.6ch;margin-right:.5rem;border-radius:var(--r-in);background:var(--accent);color:var(--a-black);font-weight:600}.btn.quiet{background:none;color:var(--a-red);font-weight:400;box-shadow:inset 0 0 0 1px var(--a-red)}
+.badges{display:flex;flex-wrap:wrap;gap:.35rem}.badges span{border-radius:var(--r-in);padding:.1rem .7ch}
+.notice{border-radius:var(--r);padding:.4rem .9rem}.notice b{margin-right:1ch}
+.data{border-collapse:collapse;width:100%}.data th{font-weight:400;color:var(--t-soft)}.data :is(th,td){text-align:right;padding:.35rem 0;border-bottom:1px solid var(--s-line)}.data :is(th,td):first-child{text-align:left}
+.data .dot{margin-right:.7rem}.data .hot{background:var(--tint-red);color:var(--a-red);border-radius:var(--r-in);padding:.1rem .7ch;margin-right:-.7ch}
+mark{background:var(--s-match);color:var(--t-strong);border-radius:var(--r-in);padding:.05rem .4ch;margin:0 -.1ch}mark.on-yellow{background:var(--a-yellow);color:var(--a-black)}`;
 
-export function roundComponents({ files, hosts }: Specimens): readonly Component[] {
+interface Component { readonly name: string; readonly spec: string; readonly demo: string }
+
+export function components(): readonly Component[] {
+  const { files, hosts } = pastel;
   const part = (name: string, text: string, demo: string): Component => ({ name, spec: paint(text), demo });
   const host = (name: string, hue: Hue, cpu: string, mem: string): string => `<tr><td><span class="dot full ${hue}"></span>${name}</td><td>${cpu}</td><td>${mem}</td></tr>`;
   const bar = (name: string, value: number, color: string): string => `<div class="bar"><span>${name}</span><i><b style="width:${value}%;background:var(--${color})"></b></i><span class="right">${value}%</span></div>`;

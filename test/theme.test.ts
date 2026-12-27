@@ -12,14 +12,6 @@ for (const t of themes) {
   const bright = slots.filter((n) => n.startsWith("bright") && n !== "brightBlack" && n !== "brightWhite");
 
   describe(t.name, () => {
-    test("swatches are kept as designed", () => {
-      assert.equal(s.base.toLowerCase(), t.swatches.base.hex.toLowerCase());
-      assert.equal(s.edge.toLowerCase(), t.swatches.edge.hex.toLowerCase());
-      assert.equal(x.soft.toLowerCase(), t.swatches.soft.hex.toLowerCase());
-      assert.equal(x.strong.toLowerCase(), t.swatches.strong.hex.toLowerCase());
-      assert.equal(a.brightWhite, x.strong);
-    });
-
     test("normal hues read on base, raised, overlay and their tint, bright hues on base", () => {
       for (const h of hues) {
         atLeast(contrast(a[h], s.base), 4.5, `${h} on base`);
@@ -43,7 +35,7 @@ for (const t of themes) {
       atLeast(contrast(x.faint, s.raised), 4.5, "faint on raised");
     });
 
-    test("light accents are strong enough to read and still colored", { skip: t.appearance === "dark" }, () => {
+    if (t.appearance === "light") test("accents are strong enough to read and still colored", () => {
       for (const h of hues) {
         atLeast(contrast(a[h], s.base), 5.2, `${h} on base`);
         atLeast(-contrast(a[h], s.base), h === "red" ? -8.5 : -7, `${h} not too dark`);

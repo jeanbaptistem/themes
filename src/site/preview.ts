@@ -5,7 +5,7 @@ import { pastel } from "./specimens.ts";
 /** The first code sample as an image, for the README. GitHub shows SVG but strips the page fonts, so any monospace will do. */
 export function preview(t: Theme): string {
   const [size, line, left] = [15, 23, 28];
-  const lines = pastel.code[0]!.text.split("\n");
+  const lines = pastel.code[0].text.split("\n");
   const color = (name: string): string => {
     const role = name.replace("syn-", "") as keyof Theme["syntax"];
     return role in t.syntax ? t.ansi[t.syntax[role]] : t.text.faint;

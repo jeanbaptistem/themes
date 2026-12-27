@@ -11,14 +11,15 @@ import { toulouse } from "./toulouse.ts";
 /** By family, with a dark and a light variant each. One without an look still gets its tokens, guide and preview. */
 const families: Readonly<Record<string, Look>> = { toulouse };
 
-const document = (title: string, body: string): string =>
-  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title>\n${body}</html>\n`;
+/** `mode` is the variant that shows until a script picks another. */
+const document = (title: string, body: string, mode = ""): string =>
+  `<!doctype html><html lang="en"${mode && ` data-theme="${mode}"`}><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title>\n${body}</html>\n`;
 
 export function site(themes: readonly Theme[]): readonly OutputFile[] {
   const shown = Object.entries(families).map(([family, look]) => ({ family, look, variants: themes.filter((t) => t.family === family) }));
   return [
     { path: "index.html", content: document("Themes", home(shown)) },
-    ...shown.map(({ family, look, variants }) => ({ path: `${family}/index.html`, content: document(variants[0]!.name, page(variants, look)) })),
+    ...shown.map(({ family, look, variants }) => ({ path: `${family}/index.html`, content: document(variants[0]!.name, page(variants, look), "dark") })),
     ...themes.flatMap((t) => [
       { path: `${t.id}/DESIGN.md`, content: design(t) },
       { path: `${t.id}/theme.tokens.json`, content: json(resolvedTokens(t)) },

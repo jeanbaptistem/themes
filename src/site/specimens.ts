@@ -1,24 +1,7 @@
-export interface CodeSample { readonly file: string; readonly text: string }
-
-/**
- * An invented project per page. `«classes|text»` marks a colored run; `paint` in parts.ts turns it into a span.
- */
-export interface Specimens {
-  readonly shell: string;
-  readonly code: readonly CodeSample[];
-  readonly diff: string;
-  readonly monitor: string;
-  readonly cpu: readonly number[];
-  /** Names for the component examples: three files and an ignored folder, then three hosts. */
-  readonly files: readonly [string, string, string, string];
-  readonly hosts: readonly [string, string, string];
-}
-
-const cpu = [12, 14, 18, 15, 22, 31, 28, 24, 36, 44, 41, 52, 61, 58, 66, 74, 83, 91, 88, 79, 71, 64, 69, 57, 48, 42, 46, 39, 33, 37, 29, 24, 27, 35, 43, 55, 62, 71, 86, 94, 90, 82, 68, 54, 47, 38, 30, 26];
-
-export const pastel: Specimens = {
-  cpu,
-  files: ["vat.rs", "leaves.rs", "wool.rs", "target/"],
+/** An invented project for the samples. `«classes|text»` marks a colored run; `paint` in parts.ts turns it into a span. */
+export const pastel = {
+  cpu: [12, 14, 18, 15, 22, 31, 28, 24, 36, 44, 41, 52, 61, 58, 66, 74, 83, 91, 88, 79, 71, 64, 69, 57, 48, 42, 46, 39, 33, 37, 29, 24, 27, 35, 43, 55, 62, 71, 86, 94, 90, 82, 68, 54, 47, 38, 30, 26],
+  files: ["vat.rs", "leaves.rs", "wool.rs"],
   hosts: ["bazacle", "daurade", "matabiau"],
   shell: `«cyan bold|~/atelier/pastel» «magenta bold|main» «yellow|[~2]»«green|[+1]»«blue|[?1]»
 «green|>» git log --oneline -4
@@ -37,7 +20,7 @@ test wool::turns_blue_in_the_air ... «red|FAILED»
 test result: «red|FAILED». 58 passed; 1 failed
 «cyan bold|~/atelier/pastel» «magenta bold|main» «yellow|[~2]»«green|[+1]»«blue|[?1]»
 «red|>» «cursor| »`,
-  code: [] = [
+  code: [
   { file: "brick.ts", text: `«faint|// Foraine bricks are 42 cm long, 28 wide and 5 high.»
 «syn-keyword|import» { quarry } «syn-keyword|from» «syn-string|"./garonne.ts"»;
 
@@ -88,4 +71,4 @@ test result: «red|FAILED». 58 passed; 1 failed
  5530  lamps            ines     «green|0.9%»     14M
 
 «accent|f» filter  «accent|k» kill  «accent|s» sort  «accent|q» quit`,
-};
+} as const;
