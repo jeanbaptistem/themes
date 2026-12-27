@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { obsidianSnippet } from "../src/apps/obsidian.ts";
+import { apps } from "../src/apps/index.ts";
+import { contrast, type Hex } from "../src/color.ts";
+import { themes } from "../src/themes.ts";
+
+const output = (app: string): ReadonlyMap<string, string> => new Map(apps[app]!.files(themes, "1.2.3").map((f) => [f.path, f.content]));
+const parsed = (app: string, path: string): Record<string, any> => JSON.parse(output(app).get(path)!);
+
+describe("every app", () => {
+  for (const app of Object.keys(apps)) {
+    test(`${app} output holds only valid colors`, () => {
+      const files = output(app);
+      assert.ok(files.size > 0);
+      for (const [path, content] of files) {
+        assert.doesNotMatch(content, /undefined|NaN|\[object/, path);
+        for (const [hex] of content.matchAll(/#[0-9a-f]+\b/gi)) assert.match(hex, /^#([0-9a-f]{6}|[0-9a-f]{8})$/i, path);
+      }
+    });
+  }
+
+  test("a release has no two files with the same name", () => {
+    const names = Object.keys(apps).filter((id) => apps[id]!.release === "files").flatMap((id) => [...output(id).keys()]);
+    assert.equal(new Set(names).size, names.length);
+  });
+});
+
+test("VS Code manifest lists every theme under a distinct label", () => {
+  const { version, contributes } = parsed("vscode", "package.json");
+  assert.equal(version, "1.2.3");
+  const labels: string[] = contributes.themes.map((t: { label: string }) => t.label);
+  for (const a of labels) for (const b of labels) assert.ok(a === b || !b.startsWith(a), `"${a}" is a prefix of "${b}"`);
+  for (const { path } of contributes.themes) assert.ok(output("vscode").has(path.slice(2)), path);
+});
+
+test("VS Code sidebar and button text read", () => {
+  for (const t of themes) {
+    const { colors } = parsed("vscode", `themes/${t.id}.json`);
+    for (const part of ["sideBar", "button"]) {
+      const ratio = contrast(colors[`${part}.foreground`] as Hex, colors[`${part}.background`] as Hex);
+      assert.ok(ratio >= 4.5, `${t.name} ${part}: ${ratio.toFixed(2)}`);
+    }
+  }
+});
+
+test("pi colors all refer to a declared variable", () => {
+  for (const t of themes) {
+    const { name, vars, colors } = parsed("pi", `themes/${t.id}.json`);
+    assert.equal(name, t.id);
+    for (const [role, variable] of Object.entries(colors)) assert.ok(String(variable) in vars, `${t.name} ${role}: ${variable}`);
+  }
+});
+
+test("Claude Code plugin carries every theme", () => {
+  assert.equal(parsed("claude-code", ".claude-plugin/marketplace.json").plugins[0].source, "./plugin");
+  for (const t of themes) assert.equal(parsed("claude-code", `plugin/themes/${t.id}.json`).name, t.name);
+});
+
+test("Obsidian snippet offers every theme, and defines each variable in each palette", () => {
+  const css = obsidianSnippet(themes);
+  const used = new Set([...css.matchAll(/var\((--(?:st|color)-[\w-]+)\)/g)].map((m) => m[1]!));
+  const palettes = css.split("\n}").filter((block) => block.includes("--st-base:"));
+  assert.equal(palettes.length, themes.length);
+  for (const block of palettes) for (const name of used) assert.ok(block.includes(`${name}:`), name);
+  for (const t of themes) assert.ok(css.includes(`value: scene-${t.appearance}-${t.family}`), t.name);
+});
