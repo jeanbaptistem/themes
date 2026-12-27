@@ -33,7 +33,7 @@ h3{font:600 1.35rem/1.2 Display,sans-serif;color:var(--t-strong);letter-spacing:
 .named{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 2.6rem}.named dt{font:700 1.7rem/1.1 Display,sans-serif;letter-spacing:-.02em;margin-bottom:.5rem}.named dd{line-height:1.5}
 .parts{display:grid;grid-template-columns:1fr 1fr;gap:3.4rem 2.6rem}.parts .demo{min-height:9.4rem;margin:.9rem 0}.parts>div{display:flex;flex-direction:column;min-width:0}.parts .demo{flex:1}.parts>div>p{font-size:.92rem;line-height:1.5;color:var(--t-muted)}
 ${roundCss}
-a{color:var(--accent);text-underline-offset:.2em}.credits{font-size:.9rem;color:var(--t-muted)}
+a{color:var(--accent);text-decoration:none}.credits{font-size:.9rem;color:var(--t-muted)}
 @media(max-width:820px){main{padding-inline:1.2rem}h1{font-size:3.6rem}.dome,.parts,.named{grid-template-columns:1fr}.arcade{grid-template-columns:repeat(4,1fr);row-gap:2.4rem}.copper{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){h2{font-size:2.8rem}.arcade{grid-template-columns:1fr 1fr}}`;
 
@@ -83,7 +83,6 @@ export const toulouse: Example = {
   css: css + toggleCss,
   picture: bridge,
   pictureCss: shared,
-  pictureCredit: `Photo of the Pont Neuf by kallerna, cropped, from <a href="https://commons.wikimedia.org/wiki/File:Pont-Neuf_de_Toulouse_7.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.`,
   caption,
   toggle,
   main,

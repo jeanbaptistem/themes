@@ -4,12 +4,12 @@ import { baseCss, each, github, githubCss, palette, paletteCss, per, scope, type
 const css = `
 .top{position:sticky;top:0;z-index:1;background:var(--s-base);border-bottom:1px solid var(--s-line)}
 .top{display:flex;align-items:center;gap:.9rem;padding:.3rem .9rem}
-.top a:first-child{margin-right:auto;font:700 1.15rem/1 Display,sans-serif;color:var(--t-strong);letter-spacing:-.02em;text-decoration:none}.top a:first-child:hover{text-decoration:underline}
-.github{color:var(--t-strong)}.github:hover{color:var(--accent)}
+.top a:first-child{margin-right:auto;font:700 1.15rem/1 Display,sans-serif;color:var(--t-strong);letter-spacing:-.02em}.top a:hover{opacity:.75}
+.github{color:var(--t-strong)}
 main{padding-top:2.6rem}
 .opening{display:grid;grid-template-columns:1.2fr 1fr;gap:2.4rem;align-items:center}.opening>*{min-width:0}.opening h1{font-size:6rem}
 .opening .tagline{margin:1.2rem 0 1.6rem}.opening .apps{margin-top:1.4rem;font-size:.9rem;line-height:1.45;color:var(--t-muted)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+:focus-visible{outline:2px solid var(--t-strong);outline-offset:4px}
 [data-theme=dark] .per>.light,[data-theme=light] .per>.dark{visibility:hidden}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none;mix-blend-mode:normal}::view-transition-old(toggle){display:none}
 @media(max-width:1020px){.opening{grid-template-columns:minmax(0,1fr)}}

@@ -8,7 +8,6 @@ export interface Example {
   /** The picture under the title, and the styles it needs, its font included. */
   readonly picture: string;
   readonly pictureCss: string;
-  readonly pictureCredit: string;
   readonly caption: string;
   /** The switch between dark and light. */
   readonly toggle: (dark: Theme) => string;

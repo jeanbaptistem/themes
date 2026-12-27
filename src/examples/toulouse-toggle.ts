@@ -16,7 +16,7 @@ export const toggle = (dark: Theme): string => `<button class="toggle" role="swi
 
 export const toggleCss = `
 .toggle{display:block;width:90px;height:36px;padding:0;border:0;border-radius:99rem;overflow:hidden;cursor:pointer;box-shadow:0 0 0 2px var(--s-edge);view-transition-name:toggle}
-.toggle:hover{box-shadow:0 0 0 2px var(--accent)}.toggle svg{display:block;width:100%;height:100%}
+.toggle svg{display:block;width:100%;height:100%}
 .toggle .wheel{transform-origin:60px 60px;rotate:var(--turn,0deg)}.toggle:hover .wheel{rotate:calc(var(--turn,0deg) + 12deg)}
 .sky{fill:#bfd6ee}.river{fill:#5f8fb0}.bridge{fill:#b9552c}.stars{opacity:0}
 [data-theme=dark] :is(.sky){fill:#10182b}[data-theme=dark] .river{fill:#1d3350}[data-theme=dark] .bridge{fill:#5d3226}[data-theme=dark] .stars{opacity:1}
