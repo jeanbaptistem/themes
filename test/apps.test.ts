@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, test } from "node:test";
 import { obsidianSnippet } from "../src/apps/obsidian.ts";
 import { apps } from "../src/apps/index.ts";
@@ -24,6 +26,15 @@ describe("every app", () => {
     const names = Object.keys(apps).filter((id) => apps[id]!.release === "files").flatMap((id) => [...output(id).keys()]);
     assert.equal(new Set(names).size, names.length);
   });
+});
+
+test("the README and the release notes link to every file of a release, and to nothing else", () => {
+  const released = Object.entries(apps).flatMap(([id, app]) =>
+    app.release === "files" ? [...output(id).keys()] : [app.release === "vsix" ? "themes.vsix" : `themes-${id}.zip`]);
+  for (const page of ["README.md", ".github/release-notes.md"]) {
+    const linked = [...readFileSync(join(import.meta.dirname, "..", page), "utf8").matchAll(/\/releases\/(?:latest\/download|download\/TAG)\/([\w.-]+)/g)];
+    assert.deepEqual([...new Set(linked.map((m) => m[1]))].sort(), released.toSorted(), page);
+  }
 });
 
 test("VS Code manifest lists every theme under a distinct label", () => {

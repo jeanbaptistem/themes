@@ -3,6 +3,27 @@
 Color themes built from photos. One file of [design tokens](https://www.designtokens.org/) per theme is turned into files for
 VS Code, Claude Code, pi, Obsidian, Ghostty, Rex and btop.
 
+## Install
+
+**Download the file for your app**, then follow its line. The links always give the
+[latest release](https://github.com/jeanbaptistem/themes/releases/latest).
+
+| App | Download | Install |
+|---|---|---|
+| **VS Code** | [`themes.vsix`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes.vsix) | Extensions view, `...` menu, "Install from VSIX", then pick a color theme. |
+| **Claude Code** | [`themes-claude-code.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-claude-code.zip) | Unzip, then run `claude plugin marketplace add ./themes-claude-code` and `claude plugin install themes@themes`. Pick the theme with `/theme`. |
+| **pi** | [`themes-pi.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-pi.zip) | Unzip, then run `pi install ./themes-pi`. Pick the theme with `/settings`. |
+| **Obsidian** with [Minimal](https://github.com/kepano/obsidian-minimal) | [`themes.css`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes.css) | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. It follows Obsidian's dark and light mode. [`minimal-layout.css`](https://github.com/jeanbaptistem/themes/releases/latest/download/minimal-layout.css) is optional and brings back Obsidian's default heading sizes and table borders. |
+| **Ghostty** | [`themes-ghostty.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-ghostty.zip) | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
+| **Rex** on macOS | [`themes-ghostty.zip`](https://github.com/jeanbaptistem/themes/releases/latest/download/themes-ghostty.zip) | Unzip, then import a file in the app. |
+| **Rex** on Windows | [`toulouse.ini`](https://github.com/jeanbaptistem/themes/releases/latest/download/toulouse.ini)<br>[`toulouse_light.ini`](https://github.com/jeanbaptistem/themes/releases/latest/download/toulouse_light.ini) | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
+| **btop** | [`toulouse.theme`](https://github.com/jeanbaptistem/themes/releases/latest/download/toulouse.theme)<br>[`toulouse-light.theme`](https://github.com/jeanbaptistem/themes/releases/latest/download/toulouse-light.theme) | Copy to `~/.config/btop/themes/`. |
+
+- Claude Code and pi read the themes from the unzipped folder, so put it somewhere you will keep it.
+- Claude Code draws code blocks with the 16 colors of the terminal, so install the terminal theme too.
+
+## Preview
+
 [Example pages](https://jeanbaptistem.github.io/themes/) show each theme in a terminal, in code and in common
 interface parts.
 
@@ -13,25 +34,6 @@ interface parts.
 Function names, types and keywords are what you scan code for, so they get the most saturated colors, and
 strings, constants and comments stay quieter. Every theme is tested for contrast, and for colors that color-blind readers
 could confuse.
-
-## Install
-
-Download the file for your app from the [latest release](https://github.com/jeanbaptistem/themes/releases/latest).
-
-| App | File | How |
-|---|---|---|
-| VS Code | `themes.vsix` | Extensions view, `...` menu, "Install from VSIX", then pick a color theme. |
-| Claude Code | `themes-claude-code.zip` | Unzip, then `claude plugin marketplace add ./themes-claude-code` and `claude plugin install themes@themes`. Pick the theme with `/theme`. |
-| pi | `themes-pi.zip` | Unzip, then `pi install ./themes-pi`. Pick the theme with `/settings`. |
-| Obsidian with [Minimal](https://github.com/kepano/obsidian-minimal) | `themes.css` | Copy to `<vault>/.obsidian/snippets/` and turn it on in Settings, Appearance. It follows Obsidian's dark and light mode. `minimal-layout.css` is optional and brings back Obsidian's default heading sizes and table borders. |
-| Ghostty | `themes-ghostty.zip` | Unzip, copy the files inside to `~/.config/ghostty/themes/`, then set `theme = Toulouse`. |
-| Rex on macOS | `themes-ghostty.zip` | Unzip, then import a file in the app. |
-| Rex on Windows | `toulouse.ini`, `toulouse_light.ini` | Copy to `AppData/Local/Superlogical/Rex/palettes/`, then set `dark_theme_color_palette` or `light_theme_color_palette` in `config.ini`. |
-| btop | `toulouse.theme`, `toulouse-light.theme` | Copy to `~/.config/btop/themes/`. |
-
-Claude Code and pi read the themes from the unzipped folder, so put it somewhere you will keep it.
-
-Claude Code draws code blocks with the 16 colors of the terminal, so install the terminal theme too.
 
 ## Generate the files
 

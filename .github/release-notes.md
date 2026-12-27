@@ -1,11 +1,11 @@
-| App | File | Themes in it |
-|---|---|---|
-| VS Code | `themes.vsix` | all |
-| Claude Code | `themes-claude-code.zip` | all |
-| pi | `themes-pi.zip` | all |
-| Obsidian | `themes.css` | all |
-| Ghostty, Rex for macOS | `themes-ghostty.zip` | all |
-| Rex for Windows | `*.ini` | one per file |
-| btop | `*.theme` | one per file |
+| App | Download |
+|---|---|
+| VS Code | [`themes.vsix`](https://github.com/jeanbaptistem/themes/releases/download/TAG/themes.vsix) |
+| Claude Code | [`themes-claude-code.zip`](https://github.com/jeanbaptistem/themes/releases/download/TAG/themes-claude-code.zip) |
+| pi | [`themes-pi.zip`](https://github.com/jeanbaptistem/themes/releases/download/TAG/themes-pi.zip) |
+| Obsidian | [`themes.css`](https://github.com/jeanbaptistem/themes/releases/download/TAG/themes.css), and the optional [`minimal-layout.css`](https://github.com/jeanbaptistem/themes/releases/download/TAG/minimal-layout.css) |
+| Ghostty, Rex on macOS | [`themes-ghostty.zip`](https://github.com/jeanbaptistem/themes/releases/download/TAG/themes-ghostty.zip) |
+| Rex on Windows | [`toulouse.ini`](https://github.com/jeanbaptistem/themes/releases/download/TAG/toulouse.ini), [`toulouse_light.ini`](https://github.com/jeanbaptistem/themes/releases/download/TAG/toulouse_light.ini) |
+| btop | [`toulouse.theme`](https://github.com/jeanbaptistem/themes/releases/download/TAG/toulouse.theme), [`toulouse-light.theme`](https://github.com/jeanbaptistem/themes/releases/download/TAG/toulouse-light.theme) |
 
-`minimal-layout.css` is optional, for Obsidian. The [README](https://github.com/jeanbaptistem/themes#install) says how to install each one.
+[How to install each one](https://github.com/jeanbaptistem/themes#install)

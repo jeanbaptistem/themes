@@ -18,6 +18,6 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run release
-      - run: gh release create "$GITHUB_REF_NAME" release/* --notes-file .github/release-notes.md --generate-notes
+      - run: sed "s/TAG/$GITHUB_REF_NAME/g" .github/release-notes.md | gh release create "$GITHUB_REF_NAME" release/* --notes-file - --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
