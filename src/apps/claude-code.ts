@@ -1,5 +1,5 @@
 import type { Theme } from "../theme.ts";
-import { brightSlot, json, type App } from "./app.ts";
+import { brightSlot, json, license, type App } from "./app.ts";
 
 /** Claude Code rounds diff colors to xterm-256, so these are exact entries of that table. */
 const claudeDiff = {
@@ -65,7 +65,8 @@ export const app: App = {
       path: ".claude-plugin/marketplace.json",
       content: json({ name: "scene-themes", description: DESCRIPTION, owner: { name: "jeanbaptistem" }, plugins: [{ name: "scene-themes", source: "./plugin", description: DESCRIPTION }] }),
     },
-    { path: "plugin/.claude-plugin/plugin.json", content: json({ name: "scene-themes", version, description: DESCRIPTION, author: { name: "jeanbaptistem" }, homepage: "https://github.com/jeanbaptistem/themes" }) },
+    { path: "plugin/.claude-plugin/plugin.json", content: json({ name: "scene-themes", version, license: "MIT", description: DESCRIPTION, author: { name: "jeanbaptistem" }, homepage: "https://github.com/jeanbaptistem/themes" }) },
+    license("plugin/LICENSE"),
     ...themes.map((t) => ({ path: `plugin/themes/${t.id}.json`, content: claude(t) })),
   ],
 };

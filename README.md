@@ -68,6 +68,7 @@ git push --follow-tags
 The tag starts a workflow that runs the checks again and attaches the files above to a GitHub release. Apps that can hold
 several themes get one file with all of them; Rex for Windows and btop read one theme per file, so they get one file each.
 
-## Credits
+## License
 
-Photos and fonts have their own authors and licenses: see [CREDITS.md](CREDITS.md).
+The code and the themes are under the [MIT license](LICENSE). The two Toulouse photos (CC BY-SA 4.0) and the fonts (SIL
+Open Font License) of the example pages keep their own licenses: see [CREDITS.md](CREDITS.md).

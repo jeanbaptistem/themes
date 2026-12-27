@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Hue, Slot, Theme } from "../theme.ts";
 
 export interface OutputFile { readonly path: string; readonly content: string }
@@ -11,6 +13,9 @@ export interface App {
   readonly release: "vsix" | "zip" | "files";
   readonly files: (themes: readonly Theme[], version: string) => readonly OutputFile[];
 }
+
+/** For the bundles people install as a package. */
+export const license = (path = "LICENSE"): OutputFile => ({ path, content: readFileSync(join(import.meta.dirname, "../../LICENSE"), "utf8") });
 
 export const cap = (s: string): string => s[0]!.toUpperCase() + s.slice(1);
 export const brightSlot = (h: Hue): Slot => `bright${cap(h) as Capitalize<Hue>}`;

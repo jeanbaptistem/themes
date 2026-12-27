@@ -1,6 +1,6 @@
 import { mix, type Hex } from "../color.ts";
 import { chrome, type Theme } from "../theme.ts";
-import { json, type App } from "./app.ts";
+import { json, license, type App } from "./app.ts";
 
 const alpha = (hex: Hex, percent: number): string => `${hex}${Math.round(percent * 2.55).toString(16).padStart(2, "0")}`;
 const CLEAR = "#00000000";
@@ -203,7 +203,7 @@ const label = (t: Theme, themes: readonly Theme[]): string =>
 
 export const vscodeManifest = (themes: readonly Theme[], version: string): string => json({
   name: "scene-themes", displayName: "Scene Themes", description: "Color themes built from photos: Nordic Winter and Toulouse.",
-  version, publisher: "jeanbaptistem", repository: { type: "git", url: "https://github.com/jeanbaptistem/themes" },
+  version, publisher: "jeanbaptistem", license: "MIT", repository: { type: "git", url: "https://github.com/jeanbaptistem/themes" },
   engines: { vscode: "^1.90.0" }, categories: ["Themes"],
   contributes: {
     themes: themes.map((t) => ({ label: label(t, themes), uiTheme: t.appearance === "dark" ? "vs-dark" : "vs", path: `./themes/${t.id}.json` })),
@@ -215,6 +215,7 @@ export const app: App = {
   release: "vsix",
   files: (themes, version) => [
     { path: "package.json", content: vscodeManifest(themes, version) },
+    license(),
     { path: "README.md", content: `# Scene Themes\n\n${themes.map((t) => `- **${label(t, themes)}**: ${t.tagline}`).join("\n")}\n` },
     ...themes.map((t) => ({ path: `themes/${t.id}.json`, content: vscodeTheme(t) })),
   ],

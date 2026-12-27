@@ -1,5 +1,5 @@
 import { hues, type Theme } from "../theme.ts";
-import { cap, json, type App } from "./app.ts";
+import { cap, json, license, type App } from "./app.ts";
 
 function pi(t: Theme): string {
   const { surface: s, text: x } = t;
@@ -44,7 +44,8 @@ export const app: App = {
   name: "pi",
   release: "zip",
   files: (themes, version) => [
-    { path: "package.json", content: json({ name: "scene-themes", version, keywords: ["pi-package"], pi: { themes: ["./themes/*.json"] } }) },
+    { path: "package.json", content: json({ name: "scene-themes", version, license: "MIT", keywords: ["pi-package"], pi: { themes: ["./themes/*.json"] } }) },
+    license(),
     ...themes.map((t) => ({ path: `themes/${t.id}.json`, content: pi(t) })),
   ],
 };
