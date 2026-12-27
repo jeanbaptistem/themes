@@ -49,10 +49,10 @@ const variables: Readonly<Record<string, string>> = {
   match: "--hl2 --text-highlight-bg",
   body: "--tx1 --text-normal --code-normal --code-property",
   strong: "--nav-item-color-active --nav-item-color-hover --bold-color --tab-text-color-focused-active",
-  muted: "--tx2 --text-muted --blockquote-color --icon-color --nav-item-color --code-operator --code-punctuation --h6-color --status-bar-text-color",
+  muted: "--tx2 --text-muted --blockquote-color --icon-color --nav-item-color --code-operator --code-punctuation --status-bar-text-color",
   faint: "--tx3 --tx4 --text-faint --checklist-done-color --code-comment --list-marker-color --icon-color-hover",
-  soft: "--h5-color --metadata-label-text-color --nav-heading-color",
-  accent: "--background-modifier-border-focus --caret-color --checkbox-color --checkbox-color-hover --graph-node-focused --text-accent --h2-color --link-external-color --tag-color --interactive-accent --interactive-accent-hover --icon-color-active --icon-color-focused",
+  soft: "--metadata-label-text-color --nav-heading-color",
+  accent: "--background-modifier-border-focus --caret-color --checkbox-color --checkbox-color-hover --graph-node-focused --text-accent --h2-color --h3-color --h4-color --h5-color --h6-color --link-external-color --tag-color --interactive-accent --interactive-accent-hover --icon-color-active --icon-color-focused",
   heading: "--inline-title-color --h1-color",
   "on-accent": "--text-on-accent --checkbox-marker-color",
   link: "--link-color --link-color-hover --link-external-color-hover --text-accent-hover",
@@ -62,8 +62,13 @@ const variables: Readonly<Record<string, string>> = {
   string: "--code-string",
   constant: "--code-value",
 };
-const direct = `  --h3-color: var(--color-purple);
-  --h4-color: var(--color-green);
+// Headings have two colors, so size tells the levels apart. Minimal's own sizes are too close, and h5 equals h6.
+const direct = `  --h1-size: 1.6em;
+  --h2-size: 1.4em;
+  --h3-size: 1.25em;
+  --h4-size: 1.125em;
+  --h5-size: 1em;
+  --h6-size: 0.9em;
   --text-error: var(--color-red);
   --text-success: var(--color-green);
   --background-modifier-error: var(--color-red);
