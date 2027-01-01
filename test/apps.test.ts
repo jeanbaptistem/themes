@@ -55,6 +55,23 @@ test("VS Code sidebar and button text read", () => {
   }
 });
 
+test("btop text, graphs, borders and highlighted rows read", () => {
+  for (const t of themes) {
+    const entries = [...output("btop").get(`${t.id}.theme`)!.matchAll(/theme\[(\w+)\]="(#\w+)"/g)];
+    const colors = Object.fromEntries(entries.map((m) => [m[1]!, m[2] as Hex]));
+    const reads = (front: string, back: string, min: number): void => {
+      const ratio = contrast(colors[front]!, colors[back]!);
+      assert.ok(ratio >= min, `${t.name} ${front} on ${back}: ${ratio.toFixed(2)} < ${min}`);
+    };
+    const text = Object.keys(colors).filter((k) => /_(start|mid|end)$/.test(k));
+    for (const key of ["main_fg", "title", "hi_fg", "inactive_fg", "graph_text", "proc_misc", ...text]) reads(key, "main_bg", 4.5);
+    for (const key of ["cpu_box", "mem_box", "net_box", "proc_box", "div_line"]) reads(key, "main_bg", 3);
+    reads("selected_fg", "selected_bg", 7);
+    reads("followed_fg", "followed_bg", 4.5);
+    for (const key of ["proc_follow_bg", "proc_pause_bg", "proc_banner_bg"]) reads("proc_banner_fg", key, 4.5);
+  }
+});
+
 test("pi colors all refer to a declared variable", () => {
   for (const t of themes) {
     const { name, vars, colors } = parsed("pi", `themes/${t.id}.json`);
