@@ -29,7 +29,7 @@ function palette(t: Theme, selector: string): string {
     ...Object.fromEntries(Object.entries(t.syntax).map(([role, hue]) => [`--st-${role}`, a[hue]])),
     "--st-match": light ? s.match : `rgba(${rgb(a.yellow).join(", ")}, 0.28)`, "--st-heading": a.yellow,
     "--st-chrome": chrome(t), "--st-on-accent": a.black, "--st-link": a[t.second], "--st-accent": a[t.accent],
-    "--st-link-unresolved": mix(a[t.second], s.base, 0.35),
+    "--st-link-unresolved": mix(a[t.second], x.faint, 0.5),
     "--accent-h": accent[0].toFixed(0), "--accent-s": `${accent[1].toFixed(0)}%`, "--accent-l": `${accent[2].toFixed(0)}%`,
     "--base-h": base[0].toFixed(0), "--base-s": `${base[1].toFixed(0)}%`, "--base-l": `${base[2].toFixed(0)}%`,
     ...Object.fromEntries(Object.entries(hues).flatMap(([k, v]) => [[`--color-${k}`, v], [`--color-${k}-rgb`, rgb(v).join(", ")]])),
@@ -48,9 +48,9 @@ const variables: Readonly<Record<string, string>> = {
   selection: "--hl1 --text-selection --interactive-hover --nav-item-background-active",
   match: "--hl2 --text-highlight-bg",
   body: "--tx1 --text-normal --code-normal --code-property",
-  strong: "--nav-item-color-active --nav-item-color-hover --bold-color --tab-text-color-focused-active",
+  strong: "--nav-item-color-active --nav-item-color-hover --icon-color-hover --bold-color --tab-text-color-focused-active",
   muted: "--tx2 --text-muted --blockquote-color --icon-color --nav-item-color --code-operator --code-punctuation --status-bar-text-color",
-  faint: "--tx3 --tx4 --text-faint --checklist-done-color --code-comment --list-marker-color --icon-color-hover",
+  faint: "--tx3 --tx4 --text-faint --checklist-done-color --code-comment --list-marker-color",
   soft: "--metadata-label-text-color --nav-heading-color",
   accent: "--background-modifier-border-focus --caret-color --checkbox-color --checkbox-color-hover --graph-node-focused --text-accent --h2-color --h3-color --h4-color --h5-color --h6-color --link-external-color --tag-color --interactive-accent --interactive-accent-hover --icon-color-active --icon-color-focused",
   heading: "--inline-title-color --h1-color",
@@ -82,8 +82,8 @@ const direct = `  --h1-size: 1.6em;
 /** CodeMirror classes, for the editor in live preview and source mode. */
 const editor: readonly (readonly [color: string, classes: string])[] = [
   ["var(--st-keyword)", "keyword tag"], ["var(--st-muted)", "operator bracket punctuation"], ["var(--st-string)", "string string-2"],
-  ["var(--st-constant)", "number atom"], ["var(--st-function)", "def property"], ["var(--st-type)", "variable-3 type builtin qualifier attribute meta"],
-  ["var(--st-body)", "variable variable-2"], ["var(--st-faint)", "comment formatting"], ["var(--st-accent)", "hashtag url link"],
+  ["var(--st-constant)", "number atom"], ["var(--st-function)", "def"], ["var(--st-type)", "variable-3 type builtin qualifier attribute meta"],
+  ["var(--st-body)", "variable variable-2 property"], ["var(--st-faint)", "comment formatting"], ["var(--st-accent)", "hashtag url link"],
   ["var(--h1-color)", "header-1"], ["var(--h2-color)", "header-2"], ["var(--h3-color)", "header-3"], ["var(--h4-color)", "header-4"],
   ["var(--h5-color)", "header-5"], ["var(--h6-color)", "header-6"], ["var(--st-link)", "hmd-internal-link"],
 ];

@@ -142,3 +142,20 @@ test("Obsidian snippet offers a menu once a mode has two themes", () => {
   assert.doesNotMatch(css, /id: themes-light/);
   assert.match(css, /body\.theme-dark\.theme-dark\.themes-dark-other \{/);
 });
+
+test("Obsidian unresolved links read and differ from links, and icons do not fade on hover", () => {
+  const css = obsidianSnippet(themes);
+  const role = (name: string): string => css.match(new RegExp(`  ${name}: var\\(--st-([\\w-]+)\\);`))![1]!;
+  for (const t of themes) {
+    const block = css.split("\n}").find((b) => b.includes(`--st-base: ${t.surface.base};`))!;
+    const color = (name: string): Hex => block.match(new RegExp(`--st-${name}: (#\\w+);`))![1] as Hex;
+    const unresolved = color(role("--link-unresolved-color"));
+    for (const ground of ["base", "raised", "chrome"]) {
+      const ratio = contrast(unresolved, color(ground));
+      assert.ok(ratio >= 4.5, `${t.name} unresolved link on ${ground}: ${ratio.toFixed(2)}`);
+    }
+    assert.ok(distance(unresolved, color(role("--link-color"))) >= 8, `${t.name} unresolved/link`);
+    const icon = (name: string): number => contrast(color(role(name)), t.surface.base);
+    assert.ok(icon("--icon-color-hover") > icon("--icon-color"), `${t.name} icon hover`);
+  }
+});
