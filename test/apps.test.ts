@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, test } from "node:test";
 import { obsidianSnippet } from "../src/apps/obsidian.ts";
 import { apps } from "../src/apps/index.ts";
-import { contrast, type Hex } from "../src/color.ts";
+import { contrast, distance, type Hex } from "../src/color.ts";
 import { themes } from "../src/themes.ts";
 
 const output = (app: string): ReadonlyMap<string, string> => new Map(apps[app]!.files(themes, "1.2.3").map((f) => [f.path, f.content]));
@@ -52,6 +52,47 @@ test("VS Code sidebar and button text read", () => {
       const ratio = contrast(colors[`${part}.foreground`] as Hex, colors[`${part}.background`] as Hex);
       assert.ok(ratio >= 4.5, `${t.name} ${part}: ${ratio.toFixed(2)}`);
     }
+  }
+});
+
+/** What shows when a color with alpha is painted over an opaque one. */
+function over(front: string, back: Hex): Hex {
+  const channels = (hex: string): number[] => hex.slice(1).match(/../g)!.map((pair) => parseInt(pair, 16));
+  const [alpha, ground] = [(channels(front)[3] ?? 255) / 255, channels(back)];
+  return `#${channels(front).slice(0, 3).map((v, i) => Math.round(v * alpha + ground[i]! * (1 - alpha)).toString(16).padStart(2, "0")).join("")}`;
+}
+
+test("VS Code code reads on diffs, search matches and selections, which still show", () => {
+  for (const t of themes) {
+    const { colors } = parsed("vscode", `themes/${t.id}.json`);
+    const page = colors["editor.background"] as Hex;
+    const paint = (...keys: string[]): Hex => keys.reduce<Hex>((ground, key) => over(colors[key], ground), page);
+    const shows = (name: string, ground: Hex, from: Hex, min: number): void => {
+      const gap = distance(ground, from);
+      assert.ok(gap >= min, `${t.name} ${name} shows: ${gap.toFixed(2)} < ${min}`);
+    };
+    const [match, others] = [paint("editor.findMatchBackground"), paint("editor.findMatchHighlightBackground")];
+    const [selection, inactive] = [paint("editor.selectionBackground"), paint("editor.inactiveSelectionBackground")];
+    // VS Code paints changed words over their changed line.
+    const diff = ["inserted", "removed"].map((kind) => [`${kind} words`, paint(`diffEditor.${kind}LineBackground`, `diffEditor.${kind}TextBackground`)] as const);
+    const grounds = [["match", match], ["other matches", others], ["selection", selection], ["inactive selection", inactive], ...diff] as const;
+    for (const [name, ground] of grounds) {
+      shows(name, ground, page, 4);
+      for (const [role, hex] of [["comment", t.text.faint], ...Object.entries(t.syntax).map(([r, hue]) => [r, t.ansi[hue]] as const)] as const) {
+        const ratio = contrast(hex, ground);
+        assert.ok(ratio >= 4, `${t.name} ${role} on ${name}: ${ratio.toFixed(2)} < 4`);
+      }
+    }
+    assert.ok(distance(match, page) > distance(others, page), `${t.name}: the current match is fainter than the others`);
+    assert.ok(distance(selection, page) > distance(inactive, page), `${t.name}: the active selection is fainter than an inactive one`);
+  }
+});
+
+test("VS Code keeps the color of constants once the language server answers", () => {
+  for (const t of themes) {
+    const { tokenColors, semanticTokenColors } = parsed("vscode", `themes/${t.id}.json`);
+    const rule = tokenColors.find((r: { scope: string[] }) => r.scope.includes("variable.other.constant"));
+    assert.equal(semanticTokenColors["variable.readonly"], rule.settings.foreground, t.name);
   }
 });
 

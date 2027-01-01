@@ -12,6 +12,11 @@ function workbench(t: Theme): Record<string, string> {
   const onHue = a.black;
   const wash = (percent: number): string => alpha(x.strong, percent);
   const orange = mix(a.red, a.yellow, 0.5);
+  // Behind code, as strong as 4:1 for comments allows. Light comments start at 5.1:1 on the page, so light takes less.
+  const behindCode = t.appearance === "dark"
+    ? { selection: 20, found: alpha(a.yellow, 16), otherFound: alpha(a.yellow, 10), diffLine: 8, diffWord: 12 }
+    : { selection: 15, found: alpha(s.match, 70), otherFound: alpha(s.match, 50), diffLine: 5, diffWord: 8 };
+  const selection = mix(s.base, accent, behindCode.selection / 100);
   const groups: readonly (readonly [color: string, keys: string])[] = [
     // Surfaces: sunken chrome, page, raised inputs, overlay menus. The terminal sits on the page, where its colors were tuned.
     [s.base, `editor.background editorGutter.background minimap.background editorGroupHeader.noTabsBackground tab.activeBackground
@@ -29,9 +34,9 @@ function workbench(t: Theme): Record<string, string> {
       notifications.background dropdown.listBackground breadcrumbPicker.background editorMarkerNavigation.background banner.background
       welcomePage.tileHoverBackground button.secondaryHoverBackground`],
     [s.selection, `list.activeSelectionBackground list.focusBackground editorSuggestWidget.selectedBackground menu.selectionBackground
-      quickInputList.focusBackground peekViewResult.selectionBackground statusBarItem.prominentBackground editor.selectionBackground
-      terminal.selectionBackground`],
-    [alpha(s.selection, 60), `editor.inactiveSelectionBackground terminal.inactiveSelectionBackground selection.background`],
+      quickInputList.focusBackground peekViewResult.selectionBackground statusBarItem.prominentBackground`],
+    [selection, `editor.selectionBackground terminal.selectionBackground`],
+    [alpha(selection, 60), `editor.inactiveSelectionBackground terminal.inactiveSelectionBackground selection.background`],
     [s.line, `sideBar.border activityBar.border titleBar.border tab.border editorGroup.border panel.border statusBar.border input.border
       dropdown.border sideBarSectionHeader.border menu.separatorBackground pickerGroup.border notifications.border keybindingLabel.border
       keybindingLabel.bottomBorder commandCenter.border settings.textInputBorder settings.numberInputBorder settings.dropdownBorder
@@ -92,11 +97,11 @@ function workbench(t: Theme): Record<string, string> {
     [second, `textLink.foreground textLink.activeForeground editorLink.activeForeground notificationLink.foreground`],
 
     // Search
-    [s.match, `editor.findMatchBackground terminal.findMatchBackground peekViewEditor.matchHighlightBackground
+    [behindCode.found, `editor.findMatchBackground terminal.findMatchBackground peekViewEditor.matchHighlightBackground
       peekViewResult.matchHighlightBackground`],
-    [t.appearance === "dark" ? alpha(a.yellow, 28) : alpha(s.match, 55), `editor.findMatchHighlightBackground terminal.findMatchHighlightBackground`],
+    [behindCode.otherFound, `editor.findMatchHighlightBackground terminal.findMatchHighlightBackground`],
     [alpha(s.match, 25), `editor.findRangeHighlightBackground`],
-    [a.yellow, `editor.findMatchBorder minimap.findMatchHighlight editorOverviewRuler.findMatchForeground`],
+    [a.yellow, `editor.findMatchBorder terminal.findMatchBorder minimap.findMatchHighlight editorOverviewRuler.findMatchForeground`],
 
     // Meaning
     [a.red, `errorForeground editorError.foreground problemsErrorIcon.foreground editorGutter.deletedBackground
@@ -121,10 +126,11 @@ function workbench(t: Theme): Record<string, string> {
     [a.magenta, `gitDecoration.submoduleResourceForeground charts.purple`],
     [orange, `gitDecoration.conflictingResourceForeground statusBar.debuggingBackground charts.orange`],
     [tint.red, `inputValidation.errorBackground`], [tint.yellow, `inputValidation.warningBackground`], [tint.blue, `inputValidation.infoBackground`],
-    [alpha(a.green, 12), `diffEditor.insertedLineBackground merge.currentContentBackground`],
-    [alpha(a.green, 20), `diffEditor.insertedTextBackground diffEditorGutter.insertedLineBackground editor.focusedStackFrameHighlightBackground`],
-    [alpha(a.red, 12), `diffEditor.removedLineBackground`],
-    [alpha(a.red, 20), `diffEditor.removedTextBackground diffEditorGutter.removedLineBackground`],
+    [alpha(a.green, behindCode.diffLine), `diffEditor.insertedLineBackground`], [alpha(a.green, behindCode.diffWord), `diffEditor.insertedTextBackground`],
+    [alpha(a.red, behindCode.diffLine), `diffEditor.removedLineBackground`], [alpha(a.red, behindCode.diffWord), `diffEditor.removedTextBackground`],
+    [alpha(a.green, 12), `merge.currentContentBackground`],
+    [alpha(a.green, 20), `diffEditorGutter.insertedLineBackground editor.focusedStackFrameHighlightBackground`],
+    [alpha(a.red, 20), `diffEditorGutter.removedLineBackground`],
     [alpha(a.yellow, 20), `editor.stackFrameHighlightBackground`],
     [alpha(a.green, 35), `merge.currentHeaderBackground`], [alpha(a.blue, 35), `merge.incomingHeaderBackground`],
     [alpha(a.blue, 12), `merge.incomingContentBackground`],
@@ -186,7 +192,7 @@ function semanticTokenColors(t: Theme): Record<string, Hex> {
     ...all(role("function"), "function method macro decorator"),
     ...all(role("type"), "type class interface enum struct typeParameter namespace typeAlias builtinType"),
     ...all(role("keyword"), "keyword selfKeyword"),
-    ...all(role("constant"), "enumMember number boolean property.readonly:enumMember"),
+    ...all(role("constant"), "enumMember number boolean variable.readonly"),
     ...all(role("string"), "string"),
     ...all(t.text.muted, "operator"),
   ]);

@@ -32,9 +32,9 @@ test result: «red|FAILED». 58 passed; 1 failed
 }
 
 «syn-keyword|export async function» «syn-function|layCourse»(arch: «syn-type|Arch») {
-  «syn-keyword|const» clay = «syn-keyword|await» «syn-function|quarry»(«syn-string|"rive gauche"»);
+  «syn-keyword|const» «syn-constant|clay» = «syn-keyword|await» «syn-function|quarry»(«syn-string|"rive gauche"»);
   «syn-keyword|if» (!arch.open) «syn-keyword|throw new» «syn-type|RangeError»(«syn-string|"river closed"»);
-  «syn-keyword|return» Math.«syn-function|ceil»(arch.span / «syn-constant|LENGTH_CM») * clay;
+  «syn-keyword|return» Math.«syn-function|ceil»(arch.span / «syn-constant|LENGTH_CM») * «syn-constant|clay»;
 }` },
   { file: "bridge.py", text: `«syn-keyword|from» dataclasses «syn-keyword|import» dataclass
 
